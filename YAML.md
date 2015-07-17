@@ -27,7 +27,7 @@ Outline:
 ## Preparation
 
 
-<img align="right" height="300" width="300" src="https://github.com/matthiasware/testsuite-nocoding/blob/master/spec/whitespaceman.png?raw=true">
+<img align="right" height="300" width="300" src="https://github.com/Xceptance/testsuite-nocoding/blob/master/spec/whitespaceman.png?raw=true">
 
 YAML uses whitespace indentation to denote structures, but **tab characters are never allowed**.
 
