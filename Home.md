@@ -1,12 +1,10 @@
 #  TestSuite-NoCoding
 
-![](https://github.com/Xceptance/testsuite-nocoding/blob/master/spec/nopecodingducks.gif?raw=true)
-
 This is a test suite for Xceptance LoadTest (XLT) - http://www.xceptance-loadtest.com/.
 
 * Name: testsuite-nocoding
-* Version: 0.9
-* Release: January 2014
+* Version: 2.0
+* Release: July 2015
 * License: Apache V2.0
 * License URI: http://www.apache.org/licenses/LICENSE-2.0.txt
 * Tags: load testing, performance testing, testing
