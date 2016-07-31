@@ -61,6 +61,7 @@ Additionally, if the expected value is not of type 'String', it is indicated.
                 XPath : path
             - variable_2 :
                 Regexp : path
+                Group : 1 # Optional to capture a group from regex
             - variable_3 :
                Header : header
             - variable_4 :
