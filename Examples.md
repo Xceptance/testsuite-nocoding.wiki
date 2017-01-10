@@ -198,9 +198,9 @@ Therefore if you want to load some additional static content, or send an XMLHttp
                     - page : 2
             Response :
                 Validate :
-                    - Validate Product Pizza :
+                    - Validate Product Sandwich :
                         XPath : "/json/products[2]/name"
-                        Matches : "Frozen Pizza"
+                        Matches : "Peperoni Sandwich"
         - Static :
             - ${host}/posters/assets/img/products/Food/Grillables/Grillables_3.jpg
             - ${host}/posters/assets/img/products/Food/Grillables/Grillables_6.jpg
