@@ -210,9 +210,12 @@ E.g:
         Validate :
             - Validate If title exists:
                 Regex : "<title>Posters\\s-\\sThe\\sUltimate\\sOnline\\sShop</title>"
-            - Count Navigation Items :
-                XPath : "/html/body/div[6]/div/div[1]/div/ul/li"
-                Count : 17
+            - Count Topcategory Items :
+                XPath : "//*[@id='categoryMenu']/ul/li"
+                Count : 4
+            - Count Subcategory Items :
+                XPath : "//*[@id='categoryMenu']//ul[@class='dropdown-menu']/li"
+                Count : 13
             - Validate Header:
                 Header : Content-Type
                 Text : text/html
@@ -243,12 +246,12 @@ A single validation needs several information:
 
 Example:
 ```yaml
-- Count Navigation Items :
-    XPath : "/html/body/div[6]/div/div[1]/div/ul/li"
-    Count : 17
+- Count Subcategory Items :
+    XPath : "//*[@id='categoryMenu']//ul[@class='dropdown-menu']/li"
+    Count : 13
 ```
 
-The name of the validation is "_Count Navigation Items_". TSNC first grabs the elements from the response body, specified by the xpath = "_/html/body/div[6]/div/div[1]/div/ul/li_". Then it counts the selected elements and compares if the resulting amount is equal to "_17_".
+The name of the validation is "_Count Subcategory Items_". TSNC first grabs the elements from the response body, specified by the xpath = "_//*[@id='categoryMenu']//ul[@class='dropdown-menu']/li_". Then it counts the selected elements and compares if the resulting amount is equal to "_13_".
 This means, that the body must have been parsed into an DOM.
 
 In the following, the different selection modes and validation modes are explained:
@@ -388,9 +391,9 @@ Example:
                     - page : 2
             Response :
                 Validate :
-                    - Validate Product Pizza :
+                    - Validate Product Sandwich :
                         XPath : "/json/products[2]/name"
-                        Matches : "Frozen Pizza"
+                        Matches : "Peperoni Sandwich"
         - Static :
             - ${host}/posters/assets/img/products/Food/Grillables/Grillables_3.jpg
             - ${host}/posters/assets/img/products/Food/Grillables/Grillables_6.jpg
@@ -434,9 +437,9 @@ The syntax to create a XHR is the same as for the usual requests and a XHR can a
             - page : 2
     Response :
         Validate :
-            - Validate Product Pizza :
+            - Validate Product Sandwich :
                 XPath : "/json/products[2]/name"
-                Matches : "Frozen Pizza"
+                Matches : "Peperoni Sandwich"
     Subrequests : ...
 ```
 
