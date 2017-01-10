@@ -147,14 +147,17 @@ This example demonstrates the validation options:
             - Validate If title exists:
                 Regex : "<title>Posters\\s-\\sThe\\sUltimate\\sOnline\\sShop</title>"
             - Validate Navigation Item Name:
-                XPath : "//*[@id='topCategory0']/h4/a"
+                XPath : "//*[@class='topCategory0']/a"
                 Text : World of Nature
-            - Count Navigation Items :
-                XPath : "/html/body/div[6]/div/div[1]/div/ul/li"
-                Count : 17
+            - Count Topcategory Items :
+                XPath : "//*[@id='categoryMenu']/ul/li"
+                Count : 4
+            - Count Subcategory Items :
+                XPath : "//*[@id='categoryMenu']//ul[@class='dropdown-menu']/li"
+                Count : 13
             - Validate Title:
                 XPath : "//*[@id='titleIndex']"
-                Matches: "posters"
+                Matches: "Check out our new panorama posters"
 
 ```
 
