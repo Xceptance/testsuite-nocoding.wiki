@@ -363,7 +363,7 @@ With `Matches` it is also convenient to check whether several keywords are insid
 <a name="subrequests">
 ## Subrequests
 
-There are two kinds of subrequests, that are supported in TSNO:
+There are two kinds of subrequests, that are supported in TSNC:
 * Static content subrequests
 * XmlHttpRequests
 
@@ -400,7 +400,7 @@ Example:
             - ${host}/posters/assets/img/products/Food/Sweets/Sweets_1.jpg
 ```
 
-Under the `Subrequests` tag, TSNO expects at least one subrequest. 
+Under the `Subrequests` tag, TSNC expects at least one subrequest. 
 
 <a name="staticrequests">
 #### Static Subrequests
