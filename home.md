@@ -3,7 +3,7 @@
 This is a test suite for Xceptance LoadTest (XLT) - http://www.xceptance-loadtest.com/.
 
 * Name: testsuite-nocoding
-* Version: 2.0
+* Version: 2.0.1
 * Release: July 2015
 * License: Apache V2.0
 * License URI: http://www.apache.org/licenses/LICENSE-2.0.txt
@@ -13,6 +13,7 @@ This is a test suite for Xceptance LoadTest (XLT) - http://www.xceptance-loadtes
  * René Schwietzke, Xceptance Software Technologies GmbH
  * Jörg Werner, Xceptance Software Technologies GmbH
  * Matthias Mitterreiter, Xceptance Software Technologies GmbH
+ * Christoph Keiner, Xceptance Software Technologies GmbH
 
 
 ***
@@ -22,7 +23,7 @@ This is a test suite for Xceptance LoadTest (XLT) - http://www.xceptance-loadtes
 One is often faced with the requirement to just fire a couple of simple URLs, to verify the performance or functionality of a single feature, to create load in order to stress environments and monitor certain things, or simply to create load in addition to another load test.
 
 TestSuite-NoCoding  is a test-suite for XLT and delivers an easy way to define and fire HTTP requests and offers various tools to validate the responses.
-Additionally it is possible to filter, select and store data from the response with the view of inserting it into the next request or its validation. This is a fast and likewise easy way to define test cases, since **no programming** is needed!
+Additionally it is possible to filter, select and store data from the response in view of inserting it into the next request or its validation. This is a fast and likewise easy way to define test cases, since **no programming** is needed!
 
 Since the source is open and licensed under the Apache License V2.0, feel free to extend and customize it. 
 
@@ -31,7 +32,7 @@ See the wiki for a basic introduction in using and customizing the TestSuite-NoC
 ### Overview 
 
 The test case are defined in separate files and consist of descriptions of the desired requests as well as information for validating the responses. 
-So far two file formats are supported. There exists a YAML- as well as a CSV-parser for the test-suite, but it is easy to add a parser for another file format. See the [[YAML| YAML]] and [[CSV | CSV]] sections to learn how to build test cases.
+So far one file format is supported. There exists a YAML-parser for the test-suite, but it is easy to add a parser for another file format. See the [[YAML| YAML]] sections to learn how to build test cases.
 
 #### How does it work?
 
@@ -55,21 +56,21 @@ This means that the requests itself are created dynamically during run time, sin
 
 #### Configuration
 The test cases are configurable within several properties files. See [[Configuration|Configuration]] on how to configure a test case.
-For each test case there must be a file path and a running mode. 
-Additionally you can configure the handling of JavaScript and static content ect. ...
+For each test case there must be a file path. 
+Additionally you can configure the handling of JavaScript and static content, etc.
 
-Moreover it is possible to define 'global' variables e.g the host configurations, access data or the user agent
+Moreover it is possible to define 'global' variables e.g the host configurations, access data or the user agent.
 
 #### Execution
 
-You can of course execute the test-suite within XLT, but It is also possible to execute them separately. 
+You can execute the test-suite within XLT, but it is also possible to execute them separately. 
 In this case you can build a wrapper class for each of the test cases, which makes them more configurable easier to execute.
 
 #### Getting Started
 
-Read the [[Quickstart|Quickstart]] Guide to make you test-suite running.
-After that, you can take a look in the example folder or read  the [[Examples|Examples]].
-It is also good advise to read the [[FAQ | FAQ]] for get quick answers to common questions.
+Read the [[Quickstart|Quickstart]] Guide to learn how to make your test-suite run.
+After that, you can take a look in the example folder or read the [[Examples|Examples]].
+It might also be helpful to read the [[FAQ | FAQ]] to get quick answers to common questions.
 
 
 ***
