@@ -586,6 +586,8 @@ xlt-nocoding works with default values to accelerate the process of creating tes
 - Parameters :
     - p_1 : v_1
     - p_2 : v_2    
+- Static :
+    - https://www.xceptance.net
 ```
 
 For every following request in the test-case (except static), these default values are used, if there is no equally-tagged value in the definition of the request. 
@@ -604,6 +606,9 @@ Example:
 - Parameters :
     - p_1 : v_1
     - p_2 : v_2    
+
+- Static :
+    - https://www.xceptance.net
     
 - Action : 
     Name : victim action
@@ -656,6 +661,8 @@ This Action will result in the following request, which will be validated with t
 </tr>
 </table>
 
+After this request, a static request is sent.
+
 Naturally, it is also possible to delete all the redefined default values. In this case xlt-nocoding will default back to the internal default values. For deleting the value "_delete_"  is used.
 
 ```yaml
@@ -668,4 +675,5 @@ Naturally, it is also possible to delete all the redefined default values. In th
 - Encode-Body : Delete
 - Headers : Delete
 - Parameters : Delete
+- Static : Delete
 ```
