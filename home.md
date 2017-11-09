@@ -1,4 +1,4 @@
-#  Xlt-NoCoding
+#  TestSuite-NoCoding
 
 This is a test suite for Xceptance LoadTest (XLT) - http://www.xceptance-loadtest.com/.
 
