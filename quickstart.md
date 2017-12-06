@@ -21,15 +21,26 @@ Before starting, you must fulfil the following requirements:
 <a name="installation">
 ####Installation
 
-1. **Download the source** 
+1. **Download the library**
+
+Go to the folder where you want to have the library and use
+`git clone http://gitlab.xceptance.de/ckeiner/xlt-nocoding.git`
+
+2. **Open your IDE**
+3. **Import "xlt-nocoding" as an existing project**:
+
+ Eclipse:
+ * Menu Bar -->  File --> import --> Existing projects into Workspace
+ * Browse to and select "xlt-nocoding" --> Click Finish
+
+4. **Download the testsuite** 
 
  Go to the folder where you want to have the test-suite and use 
 `git clone http://gitlab.xceptance.de/ckeiner/testsuite-nocoding.git`.
 
  Alternatively download the test-suite as .zip: [Click for Download](https://gitlab.xceptance.de/ckeiner/testsuite-nocoding/repository/archive.zip?ref=master)
 
-2. **Open your IDE**
-3. **Import "testsuite-nocoding" as an existing project**:
+5. **Import "testsuite-nocoding" as an existing project**:
 
  Eclipse:
  * Menu Bar -->  File --> import --> Existing projects into Workspace
