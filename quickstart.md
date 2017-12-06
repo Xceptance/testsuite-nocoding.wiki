@@ -24,9 +24,9 @@ Before starting, you must fulfil the following requirements:
 1. **Download the source** 
 
  Go to the folder where you want to have the test-suite and use 
-`git clone https://github.com/Xceptance/testsuite-nocoding.git`.
+`git clone http://gitlab.xceptance.de/ckeiner/testsuite-nocoding.git`.
 
- Alternatively download the test-suite as .zip: [Click for Download](https://github.com/Xceptance/testsuite-nocoding/archive/master.zip)
+ Alternatively download the test-suite as .zip: [Click for Download](https://gitlab.xceptance.de/ckeiner/testsuite-nocoding/repository/archive.zip?ref=master)
 
 2. **Open your IDE**
 3. **Import "testsuite-nocoding" as an existing project**:
