@@ -460,7 +460,7 @@ XHRs are validated in the same way as validations of requests.
 <a name="variablesandmethods">
 ## Variables & Methods
 
-xlt-nocoding allows to define variables and also to execute predefined functions. The latter relies on Beanshell. See the [[Beanshell | Beanshell]]  page, to fully understand all possibilities.
+xlt-nocoding allows to define variables and also to execute predefined functions. The latter relies on Beanshell. See the [Beanshell](Beanshell) page, to fully understand all possibilities.
 Once declared and assigned, a variable can be accessed with:
 
 ```yaml
@@ -484,9 +484,9 @@ For declaring variables, there are three possibilities:
 * Declare them in the YAML file and assign a value before the test run.
 * Declare them in the YAML file but assign a value during the test run
 
-To declare variables in the properties, see [[Configuration|Configuration]].
+To declare variables in the properties, see [Configuration](Configuration).
 
-To declare variables in the YAML file, there is the keyword `Store`:
+To declare variables in the YAML file, use the keyword `Store`:
 
 ```yaml
 - Store :
@@ -504,7 +504,7 @@ Example:
 
 To access a variable, you then have to use: `${` + variable Name + `}`. 
 
-For instance you can use the declared variables above to create an `Action`:
+For instance, you can use the declared variables above to create an `Action`:
 
 ```yaml
 - Action:
@@ -522,7 +522,7 @@ During runtime, this will be replaced through:
         Url : http://www.xceptance.com
 ```
 
-To declare a variable in the file, whose value will be assigned during runtime, you have to specify, where and how you want access the information. This is done in the response and it works similar to the validation declaration:
+To declare a variable in the file, whose value will be assigned during runtime, you have to specify, where and how you want to access the information. This is done in the response and it works similar to the validation declaration:
 
 Example:
 ```yaml
@@ -536,27 +536,28 @@ Response :
                 XPath : "//*[@id='title']"
 ```
 
-This stores the textual representation of the first element that is selected by the xpath "_//*[@id='title']_" in a variable called "_VariableTitle_".
+This stores the textual representation of the first element that is selected by the xpath "_//*[@id='title']_" in a variable called "_VariableName_".
 
 So like the validations, the store items need some information:
 
  ```yaml
 - variable name :
-    selection mode : selection value
+    extraction method : extraction value
 ```
 
-you can use the same selection modes like the validations.
+you can use the same extraction methods like in the validations.
 
 
 Notes:
-* A variable is valid for all the code that follows its declaration
-* Variables in the properties can be used for every testcase that uses the property file
-* Variables can be overwritten
+* A variable is valid for all the code that follows its declaration.
+* Variables in the properties can be used for every testcase that uses the property file.
+* Variables can be overwritten.
+* Variables that store another variable are resolved before they are stored.
 
 <a name="methods">
 ### Methods
 
-It is possible to run predefined methods directly from the YAML file. The class of the method must be knows to the Beanshell Interpreter and it must also be static. See the [[Beanshell | Beanshell]] page on how to add or modify methods.
+It is possible to run predefined methods directly from the YAML file. The class of the method must be knows to the Beanshell Interpreter and it must also be static. See the [Beanshell](Beanshell) page on how to add or modify methods.
 
 
 ```yaml
@@ -572,7 +573,7 @@ ${RANDOM.String(x)} # a random string with length x. Contains [A-Za-z].
 ${RANDOM.String(x, s)} # a random string with length x. Contains characters from s.   
 ```
 
-See the See the [[Beanshell | Beanshell]] page for a collection of usable methods.
+See the [Beanshell](Beanshell) page for a collection of usable methods.
 
 <a name="default">
 ### Default Values
@@ -594,6 +595,9 @@ xlt-nocoding works with default values to accelerate the process of creating tes
     - header_2 : value
     - header_3 : value
 
+- Cookies :
+    - cookieName : value
+
 - Parameters :
     - p_1 : v_1
     - p_2 : v_2    
@@ -602,7 +606,7 @@ xlt-nocoding works with default values to accelerate the process of creating tes
     - https://www.xceptance.net
 ```
 
-For every following request in the test-case (except static), these default values are used, if there is no equally-tagged value in the definition of the request. 
+For every following request in the test-case (except static), these default values are used, if there is no non-empty, equally-tagged value in the definition of the request. 
 
 Example:
 ```yaml
@@ -615,6 +619,9 @@ Example:
     - header_1 : value
     - header_2 : value
 
+- Cookies :
+    - cookieName : value
+
 - Parameters :
     - p_1 : v_1
     - p_2 : v_2    
@@ -623,7 +630,7 @@ Example:
     - https://www.xceptance.net
     
 - Action : 
-    Name : victim action
+    Name : action name
 ```
 
 This Action will result in the following request, which will be validated with the response code `302`:
@@ -654,6 +661,9 @@ This Action will result in the following request, which will be validated with t
   <td> Host </td><td> localhost:8080 </td>
 </tr>
 <tr>
+  <td> Cookie </td><td> cookieName=value </td>
+</tr>
+<tr>
   <td> User-Agent </td><td> Mozilla/5.0 ... </td>
 </tr>
 <tr>
@@ -673,9 +683,9 @@ This Action will result in the following request, which will be validated with t
 </tr>
 </table>
 
-After this request, a static request is sent.
+After this request, a static request to `https://www.xceptance.net` is sent.
 
-Naturally, it is also possible to delete all the redefined default values. In this case xlt-nocoding will default back to the internal default values. For deleting the value "_delete_"  is used.
+Naturally, it is also possible to delete all the (re)defined default values. In this case xlt-nocoding will default back to the internal default values, where that is possible. For deleting the value "_delete_"  is used.
 
 ```yaml
 - Name : Delete 
@@ -689,3 +699,8 @@ Naturally, it is also possible to delete all the redefined default values. In th
 - Parameters : Delete
 - Static : Delete
 ```
+
+**Note**:
+ * Default Values can be used as soon as they are declared.
+ * Default Values can be [variables](Yaml#variables). These variables do not get resolved.
+ * Default Values are shared between XMLHttpRequests and Actions.
