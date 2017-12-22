@@ -2,9 +2,9 @@
 
 YAML (YAML Ain't Markup Language) is a markup language with focus on readability and structures all data in lists, associative lists and scalars. Furthermore there are some extra [features](http://learnxinyminutes.com/docs/yaml/). It may be helpful to read the [YAML wiki](https://en.wikipedia.org/wiki/YAML). 
 
-testsuite-nocoding offers a way to define requests as well as its validations in YAML style.
+testsuite-nocoding offers a way to define requests as well as validations in YAML style.
 
-There is also a [[Cheatsheet | YSheet]] for the YAML Syntax.
+There is also a [Cheatsheet](YSheet) for the YAML Syntax.
 
 Outline:
 * [Preparation](#preparation)
