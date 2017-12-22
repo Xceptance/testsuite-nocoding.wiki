@@ -29,7 +29,7 @@ The first not commented line of the CSV file defines, where which element is. Th
   <td>Type</td><td> A, XA, or S </td> <td> - </td> <td> A </td>
 </tr>
 <tr>
-  <td>Name</td><td> String </td> <td> A, XA </td> <td> Action-<NumberOfAction> </td>
+  <td>Name</td><td> String </td> <td> A, XA </td> <td> Action-{NumberOfAction} </td>
 </tr>
 <tr>
   <td>Url</td><td> String </td> <td> A, XA, S </td> <td> No </td>
