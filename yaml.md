@@ -304,7 +304,7 @@ If `Group` is defined, this validation only extracts the matching group of the r
 
 **Note**: Use JAVA regular expression syntax.
 
-<a name="validationmethod">
+<a name="validationmethods">
 #### Validation Methods
 The validation methods are:
 * Exists
