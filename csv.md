@@ -5,7 +5,7 @@ CSV (Comma-separated Values) is a data format, that is very easy to write. Like 
 Outline:
 * [Headers](#headers)
 * [Type](#type)
-* [Parameter](#parameter)
+* [Parameters](#parameters)
 * [Extraction](#extraction)
 * [Validation](#validation)
 
