@@ -1,4 +1,4 @@
-This site introduces the basic configuration properties for the testsuite-nocoding. In the first part, the no-coding specific properties are explained.
+This site introduces the basic configuration properties for the testsuite-nocoding. In the first part, the nocoding specific properties are explained.
 In the second part, the test case mapping is introduced, where individual properties can be mapped onto individual test cases:
 
 * [Basics](#basic)
@@ -15,7 +15,7 @@ See [Test Suite and Framework Configuration](https://lab.xceptance.de/releases/x
 
 The usual hierarchy of the properties file is not different, except that individual mapped properties, are hierarchical stronger than general properties.
 
-E.g:
+For example:
 
 If in 'default.properties' `TestCase.property = foo` is declared and in 'dev.properties': `property = bar` then the testsuite-nocoding resolves the property 'property' to 'foo'.
 If instead in 'dev.properties' `TestCase.property = bar` would be declared, then (during runtime) the value 'bar' would be assigned to 'property'.
@@ -34,6 +34,7 @@ In addition to the XLT properties, testsuite-nocoding expects some extra propert
 * **Mode**:`com.xceptance.xlt.nocoding.mode`
 * **Redirections**: `com.xceptance.xlt.nocoding.redirect` 
 * **TLS-Version**:`com.xceptance.xlt.nocoding.TLSVersion`
+* **Download-Threads**:`com.xceptance.xlt.staticContent.downloadThreads`
 
 #### Filename
 * The filename is the name of the file with the test definitions. 
@@ -48,25 +49,30 @@ In addition to the XLT properties, testsuite-nocoding expects some extra propert
 #### Mode
 * The mode sets the running mode under which the testsuite executes the requests.
 Possible values:
- * **dom** : Here the responses are parsed into the DOM. This takes more time. **Currently not implemented**
+ * **dom** : Here the responses are parsed into the DOM. This takes more time.
  * **light** : Here no DOM exists and therefore this mode enables a fast execution of the test cases.
 
 #### Redirections
 
 * This property expects one of the boolean values `true` and `false`.
-* If `true`, redirections, indicated through the status response code of the group 3xx are handled automatically. This may be convenient but could be harmful if you need information of the original response and not of the redirected one.
+* If `true`, redirections, indicated through the status response code of the group 3xx, are handled automatically. This may be convenient but could be harmful if you need information of the original response and not of the redirected one.
 
 #### TLS-Version
 
-* This property expects the TLS version, used by the webclient.
+* This property expects the TLS version, used by the web client.
 * Possible values are `TLSv1.2`,`TLSv1.1`, ...
+
+#### Download-Threads
+
+* This property expects an integer value.
+* Uses as much threads as specified by the property, when executing static requests.
 
 <a name="mapping">
 ## Mapping
 
 Since test cases may require different settings, it is possible to declare individual properties for each test case.
 
-* At first a test case name must be declared and mapped onto the class,which should be executed in order to run the test case.
+* At first a test case name must be declared and mapped onto the class, which should be executed in order to run the test case.
 
 `com.xceptance.xlt.loadtests.TestCase.class = com.xceptance.xlt.common.tests.TestCaseName`
 
@@ -102,3 +108,4 @@ The following is a list of properties, that can be configured for test case spec
 * **Static Content**: `com.xceptance.xlt.loadStaticContent`
 * **Password**: `com.xceptance.xlt.auth.userName`
 * **Username**: `com.xceptance.xlt.auth.password`
+* **Download-Threads**:`com.xceptance.xlt.staticContent.downloadThreads`
