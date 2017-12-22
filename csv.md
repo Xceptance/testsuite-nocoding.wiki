@@ -5,6 +5,9 @@ CSV (Comma-separated Values) is a data format, that is very easy to write. Like 
 Outline:
 * [Headers](#headers)
 * [Type](#type)
+* [Parameter](#parameter)
+* [Extraction](#extraction)
+* [Validation](#validation)
 
 
 ***
@@ -54,6 +57,8 @@ The first not commented line of the CSV file defines, where which element is. Th
 </tr>
 </table>
 
+Since most of these are self-explanatory or work like their counterpart in [Yaml](Yaml), this guide only explains the differences.
+
 
 <a name="type">
 ## Type
@@ -62,3 +67,26 @@ The Type defines, what kind of request is stated. There are three types of reque
  * `A` defines an action. That means, it's a normal http request.
  * `XA` defines a [Xhr Subrequests](Yaml#xhr). The subrequest gets appended to the last defined action.
  * `S` defines a [static subrequest](Yaml#staticrequests). The subrequest gets appended to the last defined action.
+
+<a name="parameters">
+## Parameters
+
+Parameters must be defined like this:
+```
+..., parameters, ...
+..., param1=v_1&param2=v_2, ...
+```
+
+Therefore, pairs of parameters must be separated by a `&`. The name and the value of a single parameter must be separated by a `=`.
+To specify, whether or not parameters need to be encoded, the `encoded` keyword is used.
+
+<a name="extraction">
+## Extraction
+
+To extract an element for validation purposes, you can either use `XPath` or `RegExp`.
+Please note, that you cannot use multiple XPath/RegExp expressions in a single action and cannot combine both.
+
+<a name="validation">
+## Validation
+
+To validate the extracted element, they Keyword `Text` is used. However, the value of `Text` is interpreted as pattern. Thus, the validation method is a [Matches Validator](Yaml#matches).
