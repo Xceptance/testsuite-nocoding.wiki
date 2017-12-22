@@ -374,9 +374,9 @@ There are two kinds of subrequests, that are supported in xlt-nocoding library:
 
 Both are listed under the tag `Subrequests`.
 
-Static content requests can be used to create additional load by loading javascript, css, images, fonts,ect to simulate real browsers, but they can **not* be validated.
+Static content requests can be used to create additional load by loading javascript, css, images, fonts, etc. to simulate real browsers, but they can **not* be validated.
 
-XMLHttpRequest instead are created the same way, the usual requests are created and they can also be validated.
+XMLHttpRequest instead are created the same way, usual requests are created and can also be validated.
 
 Example:
 
@@ -384,7 +384,7 @@ Example:
 - Action :
     Name : Go to Product Category
     Request :
-        Url : ${hostsec}/posters/topCategory/Dining?categoryId=2
+        Url : ${host}/posters/topCategory/Dining?categoryId=2
     Subrequests :
         - Xhr :
             Name : Navigate to second product page.
@@ -410,7 +410,7 @@ Under the `Subrequests` tag, xlt-nocoding expects at least one subrequest.
 <a name="staticrequests">
 #### Static Subrequests
 
-Static subrequests are easy to declare, since they are simply declared as a list URLs:
+Static subrequests are easy to declare, since they are simply declared as a list of URLs:
 ```yaml
 Subrequests :
     - Static :
@@ -419,12 +419,12 @@ Subrequests :
         - ${host}/posters/assets/img/products/Food/Sweets/Sweets_1.jpg
 ```
 Internally, these subrequests are executed parallel (but can be configured to load sequentially).
-See [[Configuration|Configuration]] on how to configure the handling of static content.
+See [Configuration](Configuration) on how to configure the handling of static content.
 
 Notes:
 * Watch out, that you do **not** load static content twice. If it is already configured in the properties, you don't need to load them manually here.
 * The method is always GET.
-* For now its not possible to validate a static subrequest.
+* For now, it is not possible to validate a static subrequest.
 
 <a name="xhr">
 #### XMLHttpRequest
@@ -436,7 +436,7 @@ The syntax to create a XHR is the same as for the usual requests and a XHR can a
     Name : Navigate to second product page.
     Request :
         Method : POST
-        Url : ${hostsec}/posters/getProductOfTopCategory
+        Url : ${host}/posters/getProductOfTopCategory
         Parameters :
             - categoryId : 2
             - page : 2
@@ -448,7 +448,7 @@ The syntax to create a XHR is the same as for the usual requests and a XHR can a
     Subrequests : ...
 ```
 
-In addition to the usual header, the special headers for XHR are added automatically:
+In addition to the usual header, these special headers for XHR are added automatically:
 
 Header | value
 -----|------
