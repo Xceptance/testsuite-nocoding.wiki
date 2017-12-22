@@ -82,7 +82,7 @@ All Actions in one file make up a single test case.
 
 ***
 **Note:**
-There are more top level elements, like [Store](YAML#variables), which if between two Actions, gets executed between these two Actions
+There are more top level elements, like [Store](#variables), which if between two Actions, gets executed between these two Actions
 
 <a name="request">
 ## Requests 
@@ -127,7 +127,7 @@ You can see, that the default value for the HTTP request method is GET. The defa
 ```yaml
 - Action:
 ```
-However, you need to define [default values](Yaml#default) for Name and Url.
+However, you need to define [default values](#default) for Name and Url.
 ***
 
 The following is an example for a request, that uses all the possible keywords:
@@ -702,5 +702,5 @@ Naturally, it is also possible to delete all the (re)defined default values. In 
 
 **Note**:
  * Default Values can be used as soon as they are declared.
- * Default Values can be [variables](Yaml#variables). These variables do not get resolved.
+ * Default Values can be [variables](#variables). These variables do not get resolved.
  * Default Values are shared between XMLHttpRequests and Actions.
