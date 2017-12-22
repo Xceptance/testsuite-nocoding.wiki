@@ -11,7 +11,7 @@ This pages simply lists some sample code without detailed information to demonst
  * [Complex CSV Example](#csv_complex)
 
 <a name="yaml_simple_example">
-##Simple YAML Example
+## Simple YAML Example
 A simple test case, defined in YAML syntax:
 
 ```yaml
@@ -25,7 +25,7 @@ Based on this definition, the following HTTP request is constructed and fired:
 
 <table> 
 <tr><td colspan="2"> <b> Request </b></tr>
-<tr><td colspan="2"> <b> GET http://localhost:8080/posters/ </b></tr>
+<tr><td colspan="2"> <b> GET https://localhost:8443/posters/ </b></tr>
 <tr>
   <td> Accept </td><td> */* </td>
 </tr>
@@ -38,7 +38,7 @@ Based on this definition, the following HTTP request is constructed and fired:
 <tr>
   <td> Connection </td><td> Keep-Alive </td>
 </tr>
-  <td> Host </td><td> localhost:8080 </td>
+  <td> Host </td><td> localhost:8443 </td>
 </tr>
 <tr>
   <td> User-Agent </td><td> Mozilla/5.0 ... </td>
@@ -50,7 +50,7 @@ For the response, the testsuite expects a response with the Status Code 200, whi
 The `${host}` tag is a variable, which is predefined in the properties and resolved internally.
 
 <a name="yaml_advanced">
-##Change Default Values
+## Change Default Values
 
 Here, we want to adjust and overwrite some of the predefined values:
 
@@ -112,7 +112,7 @@ Based on this definition, the resulting HTTP request looks like:
   <td> btnRegister </td><td>  </td>
 </tr>
 <tr>
-  <td> eMail </td><td> mail@mail.de </td>
+  <td> eMail </td><td> mail@xceptance.net </td>
 </tr>
 <tr>
   <td> firstName </td><td> first name </td>
@@ -165,7 +165,7 @@ The request looks like the first one.
 The expected status code is '200'. Since this value is defaulted, we could have skipped it.
 Under the `Validate` tag, four validations are defined, which are executed sequentially.
 
-Every validation has a 'name', a 'selection mode' to grab elements and a 'validation mode' to validate the received data. For instance:
+Every validation has a 'name', an 'extraction method' to grab elements and a 'validation mmethod' to validate the received data. For instance:
 
 ```yaml
 - Validate Navigation Item Name:
@@ -174,13 +174,13 @@ Every validation has a 'name', a 'selection mode' to grab elements and a 'valida
 ```
 The validation with the name "<i>Validate Navigation Item Name</i>" grabs the html element by the xpath ``//*[@id='topCategory0']/h4/a`` and checks whether its content equals the text "<i>World of Nature</i>".
 
-See the [[Validation|YAML#responses]] site for an detailed explanation of the single selection and validation modes.
+See the [Validation](YAML#responses) site for an detailed explanation of the single extraction and validation methods.
 
 <a name="yaml_subrequests">
 ## Subrequests
-The testsuite makes a distinction between 'general requests', like the one above, 'XMLHttpRequest' and 'static requests'  (see [[Requets | YAML#request]]).
+The testsuite makes a distinction between 'general requests', like the one above, 'XMLHttpRequest' and 'static requests'  (see [Requests](YAML#request)).
 
-Therefore if you want to load some additional static content, or send a XMLHttpRequest, which all refer to another request, the testsuite offers a way to define subrequests.
+Therefore, if you want to load some additional static content, or send a XMLHttpRequest, which all refer to another request, the testsuite offers a way to define subrequests.
 
 ```yaml
 - Action :
