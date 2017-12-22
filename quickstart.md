@@ -9,17 +9,17 @@ This guide will help you to get the testsuite up and running.
  * [Configure the Test Case](#configuretestcase)
  * [Run the Test Case](#runtestcase)
 
-#####Requirements
+##### Requirements
 Before starting, you must fulfil the following requirements:
 * [JDK8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) or higher is installed.
 * [Xceptance LoadTest](http://www.xceptance-loadtest.com/) is installed.
 * An IDE of your choice. (Here we use Eclipse 4.4.2)
 
 <a name="setup">
-##Setup the Environment
+## Setup the Environment
 
 <a name="installation">
-####Installation
+#### Installation
 
 1. **Download the library**
 
