@@ -113,7 +113,7 @@ Based on this definition, the following HTTP request is constructed and fired:
 <tr>
   <td> Connection </td><td> Keep-Alive </td>
 </tr>
-  <td> Host </td><td> localhost:8080 </td>
+  <td> Host </td><td> localhost:8443 </td>
 </tr>
 <tr>
   <td> User-Agent </td><td> Mozilla/5.0 ... </td>
