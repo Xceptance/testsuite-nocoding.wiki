@@ -127,7 +127,7 @@ You can see, that the default value for the HTTP request method is GET. The defa
 ```yaml
 - Action:
 ```
-However, you need to define a [default values](Yaml#default) for Name and Url.
+However, you need to define [default values](Yaml#default) for Name and Url.
 ***
 
 The following is an example for a request, that uses all the possible keywords:
