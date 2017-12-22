@@ -11,8 +11,8 @@ Outline:
 * [Actions](#actions)
 * [Requests](#request)
 * [Responses](#responses)
- * [Selection Modes](#selectionmodes)
- * [Validation Modes](#validationmodes)
+ * [Extraction Methods](#extractionmethods)
+ * [Validation Methods](#validationmethods)
 * [Subrequests](#subrequests)
  * [Static requests](#staticrequests)
  * [XmlHttpRequests](#xhr)
@@ -202,10 +202,10 @@ Default parameters can be overwritten but are added to every request regardless.
 The xlt-nocoding library, offers various possibilities to validate responses. It is possible to:
 * Validate the HTTP response code.
 * Validate the response headers.
-* validate the response body.
+* Validate the response body.
 * Store response headers and response body, see [Variables] (#variables).
 
-E.g: 
+For example: 
 
 ```yaml
 - Action :
@@ -241,15 +241,15 @@ A single validation needs several information:
 
 ```yaml
 - validation name :
-    selection mode : selection value
-    validation mode : validation value
+    extraction method : extraction value
+    validation method : validation value
 ```
 
 * **validation name**: name of the validation used for logging and error handling
-* **selection mode**: the way you want to access the information of the response.
-* **selection value**: the specification of the selection mode.
-* **validation mode**: the way you want to validate the selected information.
-* **validation value**: the specifincation of the validation mode.
+* **extraction method**: the way you want to access the information of the response.
+* **extraction value**: the specification of the extraction method.
+* **validation method**: the way you want to validate the selected information.
+* **validation value**: the specification of the validation method.
 
 Example:
 ```yaml
@@ -258,16 +258,15 @@ Example:
     Count : 13
 ```
 
-The name of the validation is "_Count Subcategory Items_". The testsuite first grabs the elements from the response body, specified by the xpath = "_//*[@id='categoryMenu']//ul[@class='dropdown-menu']/li_". Then, it counts the selected elements and compares if the resulting amount is equal to "_13_".
-This means, that the body must have been parsed into an DOM.
+The name of the validation is "_Count Subcategory Items_". The testsuite first extracts the elements from the response body, specified by the xpath = "_//*[@id='categoryMenu']//ul[@class='dropdown-menu']/li_". Then, it counts the selected elements and compares if the resulting amount is equal to "_13_".
 
-In the following, the different selection modes and validation modes are explained:
+In the following, the different extraction methods and validation methods are explained:
 
-<a name="selectionmodes">
-#### Selection Modes
+<a name="extractionmethods">
+#### Extraction Methods
 
-The selection modes are:
-* XPath **not yet implemented**
+The extraction methods are:
+* XPath
 * Header
 * Cookie
 * Regex
@@ -279,7 +278,7 @@ The selection modes are:
 ```yaml
 - validation name :
     Header : header name
-    validation mode : validation value
+    validation method : validation value
 ```
 
 Grabs **all** the response headers with the name "_header name_".
@@ -288,7 +287,7 @@ Grabs **all** the response headers with the name "_header name_".
 ```yaml
 - validation name :
     Cookie : cookie name
-    validation mode : validation value
+    validation method : validation value
 ```
 Grabs all the response cookies from the header field "_Set-Cookie_" with the name "_cookie name_".
 
@@ -297,15 +296,17 @@ Grabs all the response cookies from the header field "_Set-Cookie_" with the nam
 - validation name :
     Regex : regex
     validation mode : validation value
+    Group : integer value
 ```
 
-Grabs all elements, that match the regular expression "_regex_". The regular expression engine works iteratively . So it doesn't stop if it matches.
+The `Group` tag is optional and expects an integer value. If it is not defined, this validation extracts all elements, that match the regular expression "_regex_".
+If `Group` is defined, this validation only extracts the matching group of the regular expression "_regex_".
 
 **Note**: Use JAVA regular expression syntax.
 
-<a name="validationmodes">
-#### Validation Modes
-The validation modes are:
+<a name="validationmethod">
+#### Validation Methods
+The validation methods are:
 * Exists
 * Count
 * Text
@@ -314,15 +315,15 @@ The validation modes are:
 ##### Exists
 ```yaml
 - validation name :
-    selection mode : selection value
+    extraction mode : extraction value
 ```
-To see if one or several elements exist, you don't have to specify any validation mode.
-It is automatically checked whether the elements exist or not.
+To see if one or several elements exist, you don't have to specify any validation method.
+It is automatically checked, whether the elements exist or not.
 
 ##### Count
 ```yaml
 - validation name :
-    selection mode : selection value
+    extraction method : extraction value
     Count : integer
 ```
 It is checked whether the amount of selected elements are equal to "_integer_". Therefore `Count` expects an integer as validation value.
@@ -330,29 +331,22 @@ It is checked whether the amount of selected elements are equal to "_integer_". 
 ##### Text
 ```yaml
 - validation name :
-    selection mode : selection value
+    extraction method : extraction value
     Text : some text
 ```
 It is checked whether the textual representation of the selected elements is equal to "_some text_".
 Since it is possible that more elements were selected via Regex, XPath, etc., only the **first** element is validated.
-However, when using Regex, you can specify a matching group:
-```yaml
-- validation name :
-    Regex : regex
-    Text : some text
-    Group : group
-```
-whereas Group expects an integer.
 
 ##### Matches
 ```yaml
 - validation name :
-    selection mode : selection value
+    extraction method : extraction value
     Matches : pattern
 ```
 
-This validation mode is similar to `Text`, but "_pattern_" itself is a regular expression.
-So again the first of the selected elements is taken. Next, it is checked if "_pattern_" matches the textual representation of this element. 
+This validation method is similar to `Text`, but "_pattern_" itself is a regular expression.
+Again, since it is possible that more elements were selected via Regex, XPath, etc., only the **first** element is validated. It is checked if "_pattern_" matches the textual representation of this element.
+ 
 For instance:
 
 If the selection returns the String: "whitespace               is    evil", it is not equal to the String "whitespace is evil", but it matches the pattern " "whitespace[\\s]*is[\\s]*evil".
