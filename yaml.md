@@ -455,7 +455,7 @@ Header | value
 X-Requested-With | XMLHttpRequest
 Referer | Referer URL
 
-The validation of a XHR is the same as for a usual request.
+XHRs are validated in the same way as validations of requests.
 
 <a name="variablesandmethods">
 ## Variables & Methods
