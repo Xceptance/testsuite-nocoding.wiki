@@ -291,6 +291,16 @@ Grabs **all** the response headers with the name "_header name_".
 ```
 Grabs all the response cookies from the header field "_Set-Cookie_" with the name "_cookie name_".
 
+##### XPath
+```yaml
+- validation name :
+    XPath : xpath
+    validation method : validation value
+```
+
+This extraction method is kind of divisive. xlt-nocoding extracts **all** elements, that can be identified by the XPath "_xpath_", which is convenient. 
+This requires, that the response content is 'xpathable'. When the running mode is 'dom', then all the responses are automatically parsed into a DOM and it is easy to select elements by XPath. If the running mode is 'light', the response content is **not** parsed into the a DOM. However, XPath is still available in 'light' mode. A DOM is created on demand and stored (so that you can use two XPath extractions and only build the DOM once per Response). Building a DOM is **expensive and takes long**, so keep that in mind when using XPath in 'light' mode.
+
 ##### Regex
 ```yaml
 - validation name :
