@@ -4,35 +4,26 @@ CSV (Comma-separated Values) is a data format, that is very easy to write. Like 
 
 Outline:
 * [Headers](#headers)
-* [Actions](#actions)
-* [Requests](#request)
-* [Responses](#responses)
- * [Extraction Methods](#extractionmethods)
- * [Validation Methods](#validationmethods)
-* [Subrequests](#subrequests)
- * [Static requests](#staticrequests)
- * [XmlHttpRequests](#xhr)
-* [Variables & Methods](#variablesandmethods)
- * [Variables](#variables)
- * [Methods](#methods)
+* [Type](#type)
+
 
 ***
 
 <a name="headers">
 ## Headers
 
-The first not commented line of the CSV file, also called Header, defines, where which element is.
+The first not commented line of the CSV file defines, where which element is. This header states which row defines which value.
 
 <table>
 <tr>
 <th>Header</th>
 <th>Value</th>
-<th>Used with</th>
+<th>Used with Type</th>
 <th>Default</th>
 </tr>
 
 <tr>
-  <td>Type</td><td> A, XA, or S </td> <td> A, XA, S </td> <td> A </td>
+  <td>Type</td><td> A, XA, or S </td> <td> - </td> <td> A </td>
 </tr>
 <tr>
   <td>Name</td><td> String </td> <td> A, XA </td> <td> Action-<NumberOfAction> </td>
@@ -62,3 +53,12 @@ The first not commented line of the CSV file, also called Header, defines, where
   <td>Encoded</td><td> Boolean </td> <td> A, XA </td> <td> false </td>
 </tr>
 </table>
+
+
+<a name="type">
+## Type
+
+The Type defines, what kind of request is stated. There are three types of requests:
+ * `A` defines an action. That means, it's a normal http request.
+ * `XA` defines a [Xhr Subrequests](Yaml#xhr). The subrequest gets appended to the last defined action.
+ * `S` defines a [static subrequest](Yaml#staticrequests). The subrequest gets appended to the last defined action.
