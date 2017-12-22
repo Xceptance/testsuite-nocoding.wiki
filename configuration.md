@@ -35,28 +35,28 @@ In addition to the XLT properties, testsuite-nocoding expects some extra propert
 * **Redirections**: `com.xceptance.xlt.nocoding.redirect` 
 * **TLS-Version**:`com.xceptance.xlt.nocoding.TLSVersion`
 
-####Filename
+#### Filename
 * The filename is the name of the file with the test definitions. 
 * Every filename must necessarily consist of a name for the test case and the file-type, separated by a dot:
 `filename.filetype`. Internally the xlt-nocoding library decides after evaluating the file-type, which parser should be used.
 * E.g.: `com.xceptance.xlt.nocoding.filename = torder.yml` or `com.xceptance.xlt.nocoding.filename = torder.csv`
 
-####Directory
+#### Directory
 * The directory is the relative path, starting from the main project folder and points to the directory where the test definitions are stored.
 * Default: `com.xceptance.xlt.nocoding.directory = ./config/data`
 
-####Mode
+#### Mode
 * The mode sets the running mode under which the testsuite executes the requests.
 Possible values:
  * **dom** : Here the responses are parsed into the DOM. This takes more time. **Currently not implemented**
  * **light** : Here no DOM exists and therefore this mode enables a fast execution of the test cases.
 
-####Redirections
+#### Redirections
 
 * This property expects one of the boolean values `true` and `false`.
 * If `true`, redirections, indicated through the status response code of the group 3xx are handled automatically. This may be convenient but could be harmful if you need information of the original response and not of the redirected one.
 
-####TLS-Version
+#### TLS-Version
 
 * This property expects the TLS version, used by the webclient.
 * Possible values are `TLSv1.2`,`TLSv1.1`, ...
