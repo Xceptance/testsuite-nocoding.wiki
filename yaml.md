@@ -100,7 +100,7 @@ Based on this definition, the following HTTP request is constructed and fired:
 
 <table> 
 <tr><td colspan="2"> <b> Request </b></tr>
-<tr><td colspan="2"> <b> GET http://www.xceptance.com </b></tr>
+<tr><td colspan="2"> <b> GET https://localhost:8443/posters/ </b></tr>
 <tr>
   <td> Accept </td><td> */* </td>
 </tr>
@@ -120,7 +120,15 @@ Based on this definition, the following HTTP request is constructed and fired:
 </tr>
 </table>
 
-You can see, that the default value for the HTTP request method is GET. The default headers are added by the underlying webclient and are different for every method.
+You can see, that the default value for the HTTP request method is GET. The default headers are added by the underlying web client and are different for every method.
+
+***
+**Note:** To be precise, the simplest request is this: 
+```yaml
+- Action:
+```
+However, you need to define a [default values](Yaml#default) for Name and Url.
+***
 
 The following is an example for a request, that uses all the possible keywords:
 
@@ -143,16 +151,16 @@ The following is an example for a request, that uses all the possible keywords:
         Encode-Body : false  
 ```
 ##### Description:
-* **Method**: The HTTP request method. Note, that different default headers are added for different methods.
 * **Url**: The request URL.
+* **Method**: The HTTP request method. Note, that different default headers are added for different methods.
 * **Xhr**: If true, XHR headers are added to the request. Additionally if the running mode is dom, the response is not parsed into the DOM.
 * **Encode-Parameters**: If true, the request parameters get URL-encoded.
-* **Encode-Body**: If true, the request body gets URL-encoded.
 * **Parameters**: The request parameters. If the method is GET or GET-alike, the parameters are added to the URL. Otherwise if the method is POST or POST-alike, the parameters are treated as POST-parameters.
 If the value of the tag `Encode-Parameters` is true, the parameters get URL-encoded. If the Method is POST or POST-alike and a body is set, the parameters are treated as URL-Parameters.
 Default parameters can be overwritten but are added to every request regardless.
 * **Headers**: The request headers. Default headers can be overwritten but are added to every request regardless.
 * **Body**: The request body. Only allowed in POST or POST-alike requests. If the value of the tag `Encode-Body` is true, the body gets URL-encoded.
+* **Encode-Body**: If true, the request body gets URL-encoded.
 
 <table>
 <tr>
@@ -163,19 +171,19 @@ Default parameters can be overwritten but are added to every request regardless.
 </tr>
 
 <tr>
-  <td>Method</td><td> GET,HEAD, POST,PUT,DELETE,TRACE,OPTIONS </td> <td> optional </td> <td> GET </td>
+  <td>Url</td><td> String </td> <td> optional once defaulted </td> <td> none </td>
 </tr>
 <tr>
-  <td>Url</td><td> String </td> <td> mandatory </td> <td> none </td>
+  <td>Method</td><td> GET,HEAD, POST,PUT,DELETE,TRACE,OPTIONS </td> <td> optional </td> <td> GET </td>
 </tr>
 <tr>
   <td>Xhr</td><td> Boolean </td> <td> optional </td> <td> false </td>
 </tr>
 <tr>
-  <td>Encode-Parameters</td><td> Booelan </td> <td> optional </td> <td> true </td>
+  <td>Encode-Parameters</td><td> Boolean </td> <td> optional </td> <td> true </td>
 </tr>
 <tr>
-  <td>Encode-Body</td><td> Booelan </td> <td> optional </td> <td> true </td>
+  <td>Encode-Body</td><td> Boolean </td> <td> optional </td> <td> true </td>
 </tr>
 <tr>
   <td>Parameters</td><td> List of parameters </td> <td> optional </td> <td> none </td>
