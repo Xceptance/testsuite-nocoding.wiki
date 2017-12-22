@@ -10,10 +10,10 @@ This guide will help you to get the testsuite up and running.
  * [Run the Test Case](#runtestcase)
 
 ##### Requirements
-Before starting, you must fulfil the following requirements:
+Before starting, you must fulfill the following requirements:
 * [JDK8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) or higher is installed.
 * [Xceptance LoadTest](http://www.xceptance-loadtest.com/) is installed.
-* An IDE of your choice. (Here we use Eclipse 4.4.2)
+* An IDE of your choice is installed. (Here we use Eclipse 4.4.2)
 
 <a name="setup">
 ## Setup the Environment
@@ -23,32 +23,32 @@ Before starting, you must fulfil the following requirements:
 
 1. **Download the library**
 
-Go to the folder where you want to have the library and use
+ Go to the folder where you want to have the library and use
 `git clone http://gitlab.xceptance.de/ckeiner/xlt-nocoding.git`
 
-2. **Open your IDE**
-3. **Import "xlt-nocoding" as an existing project**:
+ * **Open your IDE**
+ * **Import "xlt-nocoding" as an existing project**:
 
  Eclipse:
- * Menu Bar -->  File --> import --> Existing projects into Workspace
- * Browse to and select "xlt-nocoding" --> Click Finish
+  * Menu Bar -->  File --> Import... --> Existing projects into Workspace
+  * Browse to and select "xlt-nocoding" --> Click Finish
 
-4. **Download the testsuite** 
+2. **Download the testsuite** 
 
  Go to the folder where you want to have the test-suite and use 
 `git clone http://gitlab.xceptance.de/ckeiner/testsuite-nocoding.git`.
 
  Alternatively download the test-suite as .zip: [Click for Download](https://gitlab.xceptance.de/ckeiner/testsuite-nocoding/repository/archive.zip?ref=master)
 
-5. **Import "testsuite-nocoding" as an existing project**:
+3. **Import "testsuite-nocoding" as an existing project**:
 
  Eclipse:
- * Menu Bar -->  File --> import --> Existing projects into Workspace
- * Browse to and select "testsuite-nocoding" --> Click Finish
+  * Menu Bar -->  File --> Import... --> Existing projects into Workspace
+  * Browse to and select "testsuite-nocoding" --> Click Finish
 
 ***
 <a name="startappserver">
-####Start The App Server
+#### Start The App Server
 
 Now we want to start our sample web-server, which runs the website.
 We use the "posters" app-server, which is shipped together with XLT.
@@ -68,14 +68,14 @@ The website should look like this:
 ***
 
 <a name="testsetup">
-####Test the Setup
+#### Test the Setup
 
 Now we want to make sure, that everything is correctly set up:
 
 * **Open the testsuite-nocoding project with your IDE.**
 * **Navigate to the Test Class Folder**: 
 
- _testsuite-nocoding/src/com.xceptance.xlt.common.tests_
+ _testsuite-nocoding/src/posters.tests.nocoding_
 
 * **Run the Class "TLLogin.java" as JUnit Test.**
 
@@ -91,7 +91,7 @@ If everything is correctly set up, the green JUnit success-bar should appear.
 ***
 
 <a name="testcase">
-###Write Your Own TestCase
+### Write Your Own TestCase
 
 Now that everything is correctly set up, we want to write a custom test case. 
 
@@ -104,9 +104,9 @@ We proceed in the following steps:
 3. Run the test case
 
 <a name="testdefinitions">
-####Define the Test Case
+#### Define the Test Case
 
-Under the folder: _testsuite-nocoding/config/data_, all the test definition data is located.
+In the folder _testsuite-nocoding/config/data_ all the test definition data is located.
 Therefore, we create a new file called:
 
 _hellosuite.yml_   
@@ -122,8 +122,8 @@ In this case, we insert the following lines into the file:
         Url : https://localhost:8443/posters/
 ```
 
-You don't need to understand the syntax right now. However, it is explained in [[YAML Section| YAML]].
-The `Name` tag stands for the name of the request and is used to display the result as well as for handling errors. The Url is simply the URL we want to request.
+You don't need to understand the syntax right now. However, it is explained in the [YAML Section](YAML).
+The `Name` tag stands for the name of the request and is used to display the result as well as displaying in the error message when something goes wrong. The `Url` tag is simply the URL we want to request.
 
 Save the file.
 
@@ -135,19 +135,19 @@ This is YAML. Therefore take care of whitespace characters!
 ***
 
 <a name="configuretestcase">
-####Configure the Test Case
+#### Configure the Test Case
 Next we have to configure the test case.
 
 * **Create A Wrapper Class**
 
- We first create a wrapper class for the test file. This is not mandatory, but convenient, since it enables us to execute the test case by executing the wrapper class.
+ First, we create a wrapper class for the test file. This is not mandatory, but convenient, since it enables us to execute the test case by executing the wrapper class.
 
- Therefore we create a new class in the package _com.xceptance.xlt.common.tests_, called: 
+ Therefore, we create a new class in the package _posters.tests.nocoding_, called: 
 
  _HelloSuite.java_ and insert the following lines:
 
  ```java
-package com.xceptance.xlt.common.tests;
+package posters.tests.nocoding;
 
 public class HelloSuite extends URLTestCase
 {
@@ -166,7 +166,7 @@ HelloSuite.java extends URLTestCase.java, which is the base class for all test c
      * **Insert the following line**: 
        
        ```
-       com.xceptance.xlt.loadtests.HelloSuite.class = com.xceptance.xlt.common.tests.HelloSuite
+       com.xceptance.xlt.loadtests.HelloSuite.class = posters.tests.nocoding.HelloSuite
        ```
 
     This creates a test case with the name "HelloSuite", which is referenced to the class HelloSuite.class.
@@ -187,10 +187,10 @@ HelloSuite.com.xceptance.xlt.nocoding.filename = hellosuite.yml
 
  The block of hash symbols isn't necessary but can be helpful in quickly finding your mappings.
 
- Now you can close the project.properties.
+ Now you can close the _project.properties_.
 
 <a name="runtestcase">
-####Run the Test Case
+#### Run the Test Case
 
 Run the Class _HelloSuite.java_ as JUnit Test.**
 * Right Click onto the class _HelloSuite.java_
