@@ -8,6 +8,7 @@ Outline:
 * [Parameters](#parameters)
 * [Extraction](#extraction)
 * [Validation](#validation)
+* [Variables](#variables)
 
 
 ***
@@ -90,3 +91,22 @@ Please note, that you cannot use multiple XPath/RegExp expressions in a single a
 ## Validation
 
 To validate the extracted element, they Keyword `Text` is used. However, the value of `Text` is interpreted as pattern. Thus, the validation method is a [Matches Validator](Yaml#matches).
+
+<a name="variables">
+## Variables
+
+Variables can also be used. For variables, you need to use a separated header for each variable, depending on the extraction method.
+
+```
+..., xpath1, ...
+..., expression, ...
+```
+Extracts `expression` per XPath and stores the result in `xpath1`.
+
+```
+..., regexp1, ...
+..., pattern, ...
+```
+Matches `pattern` and stores the result in `regexp1`.
+
+You can use any number after `xpath` and `regexp`respectively.
