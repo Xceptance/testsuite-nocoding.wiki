@@ -29,19 +29,14 @@ Outline:
 
 YAML uses whitespace indentation to denote structures, but **tab characters are never allowed**.
 
-To avoid hidden tab characters or whitespaces, you should properly configure your editor.
-E.g there are there are two things you can do in eclipse:
+To avoid hidden tab characters or whitespaces, you should properly configure your editor. Among other things, there are are two things you can do in eclipse:
 * Get [**YEdit**](http://marketplace.eclipse.org/content/yedit), a free plugin, which offers:
  * YAML Syntax checking and highlighting. 
  * Auto-indenting and toggling of comments.
- * Go to Window > Preferences > YEdit Preferences > Insert 4 into the field "Spaces per tab". which replaces every tab through 4 empty spaces.
-* Alternatively let eclipse uncloak invisible whitespace for you:
+ * Go to Window > Preferences > YEdit Preferences > Insert '4' into the field "Spaces per tab". which replaces every tab through 4 empty spaces.
+* Alternatively let eclipse display whitespace characters:
  * Go to Window > Preferences > General > Editors > Text Editors
  * Click check box "Show whitespace characters".
-
-
-
-***
 
 <a name="actions">
 ## Actions
@@ -56,13 +51,13 @@ In the nocoding-YAML-Style the information for a request, its validation as well
     Subrequests: ...
 ```
 
-Every `Action` has exactly one name, which is stored in `Name` and which is used for error handling, logging as well as to display the result. An Action also consists of at least one request, whose information is stored under the `Request` tag.
+Every `Action` has exactly one name, which is stored in `Name` and which is used for error handling, logging as well as displaying the result. An Action also consists of at least one request, whose information is stored under the `Request` tag.
 
 Additionally it is possible to defined several subrequests as well as response information for the validation. 
 
-Actions are structured within a YAML- associative list and are executed sequentially.
+Actions are structured within a list and are executed sequentially.
 
-Example:
+For example:
 
 ```yaml
 - Action :
@@ -81,9 +76,13 @@ Example:
         Url : http://www.xceptance.com
 ```
 
-At first, the action `'Go To Website'` gets executed and validated, then `'Navigate to something else'`, followed by `'Go Back'`.
+At first, the action `'Go To Website'` is executed and validated, then `'Navigate to something else'`, followed by `'Go Back'`.
 
 All Actions in one file make up a single test case. 
+
+***
+**Note:**
+There are more top level elements, like [Store](YAML#variables), which if between two Actions, gets executed between these two Actions
 
 <a name="request">
 ## Requests 
