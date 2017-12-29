@@ -36,7 +36,7 @@ In the following sections, we will recount the features of the library and this 
 * Keep old syntax
 * Separate parsing from executing
 * Be efficient
-* Better adaptability, especially:
+* Better adaptability, especially for:
     * Other parsing formats, i.e. CSV-files
 
 ## Comparison
