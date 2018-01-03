@@ -1,4 +1,4 @@
-#Gap Analysis
+# Gap Analysis
 
 With version 2.0.0 come many changes. For the most part, it is only the backend that has changed. The syntax stayed the same. The old version had some errors that needed fixing. Furthermore, the code wasn't transparent enough and needed quite some time to understand where something happened. Last but not least, certain parts were hard to exchange easily.
 
