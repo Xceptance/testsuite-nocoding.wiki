@@ -16,7 +16,7 @@ Outline:
 <a name="headers">
 ## Headers
 
-The first not commented line of the CSV file defines, where which element is. This header states which row defines which value.
+The first not commented line of the CSV file defines, where which element is. This header states which row defines which value. The order, in which the headers are defined, is irrelevant.
 
 <table>
 <tr>
