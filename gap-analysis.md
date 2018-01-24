@@ -51,7 +51,7 @@ The following chart only lists the discrepancies between 1.0.0 and 2.0.0
 </tr>
 
 <tr>
-  <td>Read CSV file</td> <td> Yes </td> <td> No </td>
+  <td>Read CSV file</td> <td> Yes </td> <td> Yes </td>
 </tr>
 
 <tr>
