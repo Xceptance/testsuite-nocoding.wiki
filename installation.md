@@ -6,7 +6,7 @@ This test suite is a standard XLT test suite. If you already know, how to work w
 
 * Compile it with Ant or simply let your IDE do it (adjust the build path):
 
-  `$> cd $> ant compile`
+  * `$> cd $> ant compile`
 
 * Tell your master controller about the test suite:
 
