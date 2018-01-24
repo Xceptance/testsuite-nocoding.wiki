@@ -30,8 +30,8 @@ Before starting, you must fulfill the following requirements:
     2. **Import "xlt-nocoding" as an existing project**:
 
     Eclipse:
-        * Menu Bar -->  File --> Import... --> Existing projects into Workspace
-        * Browse to and select "xlt-nocoding" --> Click Finish
+     * Menu Bar -->  File --> Import... --> Existing projects into Workspace
+     * Browse to and select "xlt-nocoding" --> Click Finish
 
 2. **Download the testsuite** 
 
