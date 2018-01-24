@@ -202,7 +202,7 @@ The xlt-nocoding library, offers various possibilities to validate responses. It
 * Validate the HTTP response code.
 * Validate the response headers.
 * Validate the response body.
-* Store response headers and response body, see [Variables] (#variables).
+* Store response headers, cookies and response body, see [Variables] (#variables).
 
 For example: 
 
@@ -233,7 +233,7 @@ For example:
 All the validation information is defined under the `Response` tag.
 
 ##### Description:
-* **Httpcode**: The expected HTTP response code. It compares the actual response code with the expected one. This validation is automatically done for all requests.  An Integer value is expected. 
+* **Httpcode**: The expected HTTP response code. It compares the actual response code with the expected one. This validation is automatically done for all requests.  An Integer value is expected. The default value is _200_
 * **Validate**: Under this keyword you can list all the single validation items, which are handled sequentially.
 
 A single validation needs several information:
@@ -242,6 +242,7 @@ A single validation needs several information:
 - validation name :
     extraction method : extraction value
     validation method : validation value
+    Count : count value
 ```
 
 * **validation name**: name of the validation used for logging and error handling
@@ -249,6 +250,7 @@ A single validation needs several information:
 * **extraction value**: the specification of the extraction method.
 * **validation method**: the way you want to validate the selected information.
 * **validation value**: the specification of the validation method.
+* **Count** : A special, **optional** keyword for a [Regex](yaml#regex) Extraction.
 
 Example:
 ```yaml
@@ -263,7 +265,7 @@ In the following, the different extraction methods and validation methods are ex
 
 <a name="extractionmethods">
 #### Extraction Methods
-(formerly Selection Modes)
+(formerly known as Selection Modes)
 
 The extraction methods are:
 * XPath
