@@ -378,9 +378,9 @@ There are two kinds of subrequests, that are supported by the xlt-nocoding libra
 
 Both are listed under the tag `Subrequests`.
 
-Static content requests can be used to create additional load by loading javascript, css, images, fonts, etc. to simulate real browsers, but they can **not* be validated.
+Static content requests can be used to create additional load by loading javascript, css, images, fonts, etc. to simulate real browsers, but they can **not** be validated.
 
-XMLHttpRequest instead are created the same way, usual requests are created and can also be validated.
+XMLHttpRequest instead are created the same way, usual requests are created and can be validated.
 
 Example:
 
@@ -459,7 +459,7 @@ Header | value
 X-Requested-With | XMLHttpRequest
 Referer | Referer URL
 
-XHRs are validated in the same way as validations of requests.
+XHRs are validated in [the same way as main requests](yaml#responses).
 
 <a name="variablesandmethods">
 ## Variables & Methods
