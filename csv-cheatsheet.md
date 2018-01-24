@@ -22,10 +22,10 @@
 # Comments and empty lines are permitted. Header lines have to be valid. Additional header lines
 # are not permitted as well as the spelling has to match including upper/lower-casing.
 #
-# A special feature are the columns xpath1 to xpath10. You can get any data from the page using
-# these. They will end up in variables xpath1 to xpath10 and can be used in any expression later.
+# A special feature are columns, that start with xpath. You can get any data from the page using
+# these. They will end up in variables with the same name as the column and can be used in any expression later on.
 #
-# When running the light weight based test, you should use regexp1 to regexp10 instead. If you specify
+# When running the light weight based test, instead of using xpath, you should consider regexp. regexp works the same way as xpath. However, if you specify
 # a capturing group, the group data will end up in regexp1[1] or higher.
 #
 #################################################################################################
