@@ -78,7 +78,7 @@ Now we want to make sure, that everything is correctly set up:
 
 * **Run the Class "TLLogin.java" as JUnit Test.**
 
- Right Click onto the class TLLogin.java --> Run as --> JUnit Test
+    Right Click onto the class TLLogin.java --> Run as --> JUnit Test
 
 This starts a test run.
 
@@ -140,27 +140,28 @@ Next we have to configure the test case.
 
 * **Create A Wrapper Class**
 
- First, we create a wrapper class for the test file. This is not mandatory, but convenient, since it enables us to execute the test case by simply executing the wrapper class.
+    First, we create a wrapper class for the test file. This is not mandatory, but convenient, since it enables us to execute the test case by simply executing the wrapper class.
 
- Therefore, we create a new class in the package _posters.tests.nocoding_, called: 
+    Therefore, we create a new class in the package _posters.tests.nocoding_, called: 
 
- _HelloSuite.java_ and insert the following lines:
+    _HelloSuite.java_ and insert the following lines:
 
- ```java
-package posters.tests.nocoding;
+    ```java
+    package posters.tests.nocoding;
+    
+    import com.xceptance.xlt.nocoding.api.AbstractNocodingTestCase;
+    
+    public class HelloSuite extends AbstractNocodingTestCase
+    {
+    
+    }
+    ```
 
-import com.xceptance.xlt.nocoding.api.AbstractNocodingTestCase;
-
-public class HelloSuite extends AbstractNocodingTestCase
-{
-
-}
-```
-HelloSuite.java extends AbstractNocodingTestCase.java, which is the base class for all test cases.
+    HelloSuite.java extends AbstractNocodingTestCase.java, which is the base class for all test cases.
 
 * **Define A Test Case**
 
- Next we have to define a test case and tell the wrapper class its input, which is the file _HelloSuite.yml_. This is done in the project.properties file:
+    Next we have to define a test case and tell the wrapper class its input, which is the file _HelloSuite.yml_. This is done in the project.properties file:
 
  * **Open _testsuite-nocoding/config/project.properties_**
  * Browse to the section: "Test Case Mapping"
