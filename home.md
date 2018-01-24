@@ -59,7 +59,7 @@ Test cases are configurable within several property files. See [Configuration](C
 Test cases must either be in the provided file path, or in the classpath.
 Additionally, you can configure the handling of JavaScript and static content, etc.
 
-Moreover, it is possible to define 'global' variables e.g the host configurations, access data or the user agent.
+Moreover, it is possible to define 'global' variables, for example for the host configurations, access data or the user agent.
 
 #### Execution
 
