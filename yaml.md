@@ -363,7 +363,7 @@ Again, since it is possible that more elements were selected via Regex, XPath, e
  
 For instance:
 
-    If the selection returns the String: "whitespace               is    evil", it is not equal to the String "whitespace is evil", but it matches the pattern " "whitespace[\\s]*is[\\s]*evil".
+  If the selection returns the String: "whitespace               is    evil", it is not equal to the String "whitespace is evil", but it matches the pattern " "whitespace[\\s]*is[\\s]*evil".
 
 With `Matches`, it is also convenient to check whether several keywords are inside the response or not.
 
