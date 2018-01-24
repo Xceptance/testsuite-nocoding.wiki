@@ -32,7 +32,7 @@ See the wiki for a basic introduction in using and customizing the TestSuite-NoC
 ### Overview 
 
 The test case are defined in separate files and consist of descriptions of the desired requests as well as information for validating the responses. 
-So far one file format is supported. There exists a YAML-parser for the test-suite, but it is easy to add a parser for another file format. See the [[YAML| YAML]] sections to learn how to build test cases.
+So far two file formats are supported. There exists a YAML- as well as a CSV-parser for the test-suite, but it is easy to add a parser for another file format. See the (YAML)[YAML] and (CSV)[CSV] sections to learn how to build test cases.
 
 #### How does it work?
 
@@ -51,15 +51,15 @@ The following chart shows the flow of the process from the test case definition 
 <img src="https://github.com/Xceptance/testsuite-nocoding/blob/master/spec/flowchart.jpeg?raw=true" />
 </p>
 
-The chart is mainly self-explaining. The test cases are defined in files. Therefore for each test case, the file is parsed in an internal format. Then, for each request there must be information on how to create a request and validate its response. Additionally it is possible to store data in variables for later re-usage. It is possible to create variables in the properties files, in the test case files as well as dynamically during run time from information of the responses. In the latter case, you have to specify where and how the information will be gathered. 
-This means that the requests itself are created dynamically during run time, since they may need information of the previous response.
+The chart is mainly self-explaining. Test cases are defined in files. Therefore, for each test case, the file is parsed in an internal format. Then, for each action there must be information on how to create a request and optionally information on how to validate its response. Additionally, it is possible to store data in variables for later usage. It is possible to create these variables in property files, in test case files as well as dynamically during run time from the information of the responses. In the latter case, you have to specify where and how the information will be gathered.
+This means, that requests themselves are created dynamically during run time, since they may need information of the previous response.
 
 #### Configuration
-The test cases are configurable within several properties files. See [[Configuration|Configuration]] on how to configure a test case.
-For each test case there must be a file path. 
-Additionally you can configure the handling of JavaScript and static content, etc.
+Test cases are configurable within several property files. See (Configuration)[Configuration] on how to configure a test case.
+Test cases must either be in the provided file path, or in the classpath.
+Additionally, you can configure the handling of JavaScript and static content, etc.
 
-Moreover it is possible to define 'global' variables e.g the host configurations, access data or the user agent.
+Moreover, it is possible to define 'global' variables e.g the host configurations, access data or the user agent.
 
 #### Execution
 
@@ -68,9 +68,9 @@ In this case you can build a wrapper class for each of the test cases, which mak
 
 #### Getting Started
 
-Read the [[Quickstart|Quickstart]] Guide to learn how to make your test-suite run.
-After that, you can take a look in the example folder or read the [[Examples|Examples]].
-It might also be helpful to read the [[FAQ | FAQ]] to get quick answers to common questions.
+Read the (Quickstart)[Quickstart] Guide to learn how to make your test-suite run.
+After that, you can take a look in the example folder or read the (Examples)[Examples].
+It might also be helpful to read the (FAQ)[FAQ] to get quick answers to common questions.
 
 
 ***
