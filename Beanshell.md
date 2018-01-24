@@ -4,6 +4,16 @@
 
 Here is a list of all available commands:
 
+* `${NOW.toString()}`: Returns the current time in milliseconds
+* `${RANDOM.Number(int)}`: Returns a number between 0 and the provided argument
+* `${RANDOM.Number(int, int)}`: Returns a number between the first and second int
+* `${RANDOM.String(int)}`: Returns a string with the length of the provided argument. Characters are chosen from the Latin alphabet (a-z, A-Z).
+* `${RANDOM.String(String, int}`: Returns a string with the length of the provided argument. Characters are chosen from the String argument.
+* `${RANDOM.DigitString(int)}`: Returns a string of digits with the length of the provided argument.
+* `${RANDOM.Email()}`: Returns a string, that specifies an email. The local-part is 5 characters long. The domain is also 5 characters long and has a ".com" at the end
+* `${RANDOM.Email(int)}`: Like _${RANDOM.Email()}_, but the number of characters for the local-part and domain is the same as the provided argument.
+* `${RANDOM.Email(int, int)}`: Like _${RANDOM.Email()}_, but the number of characters for the local-part is the same as the first argument, and the number of characters for the domain is the same as the last argument.
+
 
 #### Add new commands
 
