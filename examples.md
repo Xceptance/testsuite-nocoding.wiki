@@ -213,3 +213,57 @@ Static request can be loaded parallel, which is fast, but they cannot be validat
 
 Note:
 A 'general request' can also be a XHR request. The response is not parsed into the DOM, too. Therefore, the XLT result browser either takes a blank page or if there was a 'general request', that wasn't an XHR, the response to the last non-XHR request as screenshot for the result screen.
+
+
+<a name="csv_simple">
+###Simple CSV Example
+
+With this test case a lot of request are fired with nearly a minimal description. Only the HTTP-Statuscode is validated.
+
+```ruby
+Name,URL,ResponseCode
+
+Homepage,"${host}/posters/",200
+SearchNOHIT,"${host}/posters/search?searchText=foo${RANDOM.String(5)}",200
+SearchHIT,"${host}/posters/search?searchText=dish",200
+ProductDetailView,"${host}/posters/productDetail/Selfmade%20Mac%20and%20Cheese?productId=43",200
+
+```
+
+<a name="csv_complex">
+###Complex CSV Example
+
+The following test case is more complex.
+It is really compact and fast to write down. Unfortunately, it is also much harder to read than YAML. A user goes to the online-shop, browses for a product and finally buys it.
+
+```ruby
+# Just load the homepage
+A,Homepage, "${host}/posters/",GET,,200,"<h1 id=""titleIndex"">(.*?)</h1>","Check out our new panorama posters!",false
+
+# Select a category[Link Title](page-slug)
+A,SelectCategory,"${host}/posters/category/Main%20Dishes?categoryId=5",GET,,200,"<h1 id=""titleCategoryName"">(.*?)</h1>","Main Dishes",false
+
+# View the product in detail
+A,ProductDetailView,"${host}/posters/productDetail/XXL%20Burger?productId=48",GET,,200,"<h1 id=""titleProductName"">XXL\s+Burger</h1>",,false
+
+# Configure the product (select finish and size)
+XA,ConfigureProduct,"${host}/posters/updatePrice",POST,size=32 x 24 in&productId=48,200,,,false
+
+# Add the configured product to the cart
+XA,AddToCart,"${host}/posters/addToCartSlider?productId=48&finish=gloss&size=32%20x%2024%20in",GET,,200,,,false
+
+# View the cart
+A,ViewCart,"${host}/posters/cart",GET,,200,"<h1 id=""titleCart"">(.*?)</h1>","Cart",false
+
+# Proceed to checkout
+A,Checkout, "${hostsec}/posters/checkout",GET,,200,"<h3 id=""titleDelAddr"">(.*?)</h3>","Select or enter a shipping address",false
+
+# Fill out and submit shipping address form
+A,COShipping,"${hostsec}/posters/shippingAddressCompleted",POST,fullName=${DATA.getFirstName(false)} ${DATA.getLastName(false)}&company=Acme Inc&addressLine=123 Rocky Rd&city=${DATA.getTown(false)}&state=California&zip=${RANDOM.Number(5)}&country=United States&billEqualShipp=Yes&btnAddDelAddr=,200,"<h3 id=""titlePayment"">(.*?)</h3>","Select or enter a payment method",false
+
+# Fill out and submit payment form
+A,COBilling,"${hostsec}/posters/paymentMethodCompleted",POST,creditCardNumber=4111111111111111&name=Dagobert Duck&expirationDateMonth=01&expirationDateYear=2017&btnAddPayment=,200,"<h1 id=""titleOrderOverview"">(.*?)</h1>","Order Overview",false
+
+# Finally, place the order
+A,PlaceOrder,"${hostsec}/posters/checkoutCompleted",POST,btnOrder=,200,,,false
+```
