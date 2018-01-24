@@ -1,10 +1,10 @@
 ## General
 
-YAML (YAML Ain't Markup Language) is a markup language with focus on readability and structures all data in lists, associative lists and scalars. Furthermore there are some extra [features](http://learnxinyminutes.com/docs/yaml/). It may be helpful to read the [YAML wiki](https://en.wikipedia.org/wiki/YAML). 
+YAML (YAML Ain't Markup Language) is a markup language with focus on readability and structures all data in lists, associative lists and scalars. Furthermore, there are some extra [features](http://learnxinyminutes.com/docs/yaml/). It may be helpful to read the [YAML wiki](https://en.wikipedia.org/wiki/YAML). 
 
 testsuite-nocoding offers a way to define requests as well as validations in YAML style.
 
-There is also a [Cheatsheet](YSheet) for the YAML Syntax.
+There is also a [Cheatsheet](yaml-cheatsheet) for the YAML Syntax.
 
 Outline:
 * [Preparation](#preparation)
@@ -29,10 +29,10 @@ Outline:
 
 YAML uses whitespace indentation to denote structures, but **tab characters are never allowed**.
 
-To avoid hidden tab characters or whitespaces, you should properly configure your editor. Among other things, there are are two things you can do in eclipse:
+To avoid hidden tab characters or whitespaces, you should properly configure your editor. Among other things, there are two things you can do in eclipse:
 * Get [**YEdit**](http://marketplace.eclipse.org/content/yedit), a free plugin, which offers:
  * YAML Syntax checking and highlighting. 
- * Auto-indenting and toggling of comments.
+ * Auto-indenting and comment toggling.
  * Go to Window > Preferences > YEdit Preferences > Insert '4' into the field "Spaces per tab". which replaces every tab through 4 empty spaces.
 * Alternatively let eclipse display whitespace characters:
  * Go to Window > Preferences > General > Editors > Text Editors
@@ -53,7 +53,7 @@ In the nocoding-YAML-Style the information for a request, its validation as well
 
 Every `Action` has exactly one name, which is stored in `Name` and which is used for error handling, logging as well as displaying the result. An Action also consists of at least one request, whose information is stored under the `Request` tag.
 
-Additionally it is possible to defined several subrequests as well as response information for the validation. 
+Additionally, it is possible to define several subrequests as well as response information for the validation. 
 
 Actions are structured within a list and are executed sequentially.
 
@@ -120,7 +120,7 @@ Based on this definition, the following HTTP request is constructed and fired:
 </tr>
 </table>
 
-You can see, that the default value for the HTTP request method is GET. The default headers are added by the underlying web client and are different for every method.
+You can see, that the default value for the HTTP request method is GET. These default headers are added by the underlying web client and are different for every (HTTP) method.
 
 ***
 **Note:** To be precise, the simplest request is this: 
@@ -153,13 +153,12 @@ The following is an example for a request, that uses all the possible keywords:
 ##### Description:
 * **Url**: The request URL.
 * **Method**: The HTTP request method. Note, that different default headers are added for different methods.
-* **Xhr**: If true, XHR headers are added to the request. Additionally if the running mode is dom, the response is not parsed into the DOM.
+* **Xhr**: If true, XHR headers are added to the request. Additionally, if the running mode is dom, the response is not parsed into the DOM.
 * **Encode-Parameters**: If true, the request parameters get URL-encoded.
-* **Parameters**: The request parameters. If the method is GET or GET-alike, the parameters are added to the URL. Otherwise if the method is POST or POST-alike, the parameters are treated as POST-parameters.
-If the value of the tag `Encode-Parameters` is true, the parameters get URL-encoded. If the Method is POST or POST-alike and a body is set, the parameters are treated as URL-Parameters.
+* **Parameters**: The request parameters. If the method is GET or GET-alike, the parameters are added to the URL. Otherwise, if the method is POST or POST-alike, the parameters are treated as POST-parameters.
 Default parameters can be overwritten but are added to every request regardless.
-* **Headers**: The request headers. Default headers can be overwritten but are added to every request regardless.
-* **Body**: The request body. Only allowed in POST or POST-alike requests. If the value of the tag `Encode-Body` is true, the body gets URL-encoded.
+* **Headers**: The request headers. Default headers are added to every request, but can be overwritten.
+* **Body**: The request body. Only allowed in POST or POST-alike requests.
 * **Encode-Body**: If true, the request body gets URL-encoded.
 
 <table>
