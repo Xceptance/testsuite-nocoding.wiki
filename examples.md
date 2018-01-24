@@ -128,7 +128,7 @@ Based on this definition, the resulting HTTP request looks like:
 </tr>
 </table>
 
-Here we overwrote some of the default header fields and also added a new one ("Unuseful").
+Here we overwrote some of the default header fields and also added another header ("Unuseful").
 The parameters are encoded automatically. The expected response status code is 303.
 
 <a name="yaml_validations">
@@ -165,16 +165,16 @@ The request looks like the first one.
 The expected status code is '200'. Since this value is defaulted, we could have skipped it.
 Under the `Validate` tag, four validations are defined, which are executed sequentially.
 
-Every validation has a 'name', an 'extraction method' to grab elements and a 'validation mmethod' to validate the received data. For instance:
+Every validation has a 'name', an 'extraction method' to grab elements and a 'validation method' to validate the received data. For instance:
 
 ```yaml
 - Validate Navigation Item Name:
     XPath : "//*[@id='topCategory0']/h4/a"
     Text : World of Nature
 ```
-The validation with the name "<i>Validate Navigation Item Name</i>" grabs the html element by the xpath ``//*[@id='topCategory0']/h4/a`` and checks whether its content equals the text "<i>World of Nature</i>".
+The validation with the name "<i>Validate Navigation Item Name</i>" grabs the HTML element with the XPath ``//*[@id='topCategory0']/h4/a`` and checks, whether its content equals the text "<i>World of Nature</i>".
 
-See the [Validation](YAML#responses) site for an detailed explanation of the single extraction and validation methods.
+See the [Validation](YAML#responses) site for a detailed explanation of the single extraction and validation methods.
 
 <a name="yaml_subrequests">
 ## Subrequests
@@ -207,6 +207,9 @@ Therefore, if you want to load some additional static content, or send a XMLHttp
             - ${host}/posters/assets/img/products/Food/Sweets/Sweets_1.jpg
 ```
 
-For the XHR request, all the necessary headers are set automatically. But in contrast to the usual request, the response may not be parsed into the DOM. 
+For the XHR request, all the necessary headers are set automatically. But in contrast to the usual request, the response may not be parsed into the DOM.
 
-Static request can be loaded parallel, which is fast, but they can not be validated. 
+Static request can be loaded parallel, which is fast, but they cannot be validated.
+
+Note:
+A 'general request' can also be a XHR request. The response is not parsed into the DOM, too. Therefore, the XLT result browser either takes a blank page or if there was a 'general request', that wasn't an XHR, the response to the last non-XHR request as screenshot for the result screen.
