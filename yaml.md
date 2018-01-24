@@ -579,7 +579,7 @@ See the [Beanshell](Beanshell) page for a collection of usable methods.
 <a name="default">
 ### Default Values
 
-xlt-nocoding works with default values to accelerate the process of creating test cases. However, these default values can be changed for every test-case. It is also possible to add default values, which didn't exist before (as long as they are default-able). The following list shows which values are default-able and how it works:
+xlt-nocoding works with default values to accelerate the process of creating test cases. However, these default values can be changed for every test case. It is also possible to add default values, which didn't exist before (as long as they can have a default value). The following list shows which values can have a default value and how it works:
 
 ```yaml
 # Define new default values:
@@ -607,7 +607,7 @@ xlt-nocoding works with default values to accelerate the process of creating tes
     - https://www.xceptance.net
 ```
 
-For every following request in the test-case (except static), these default values are used, if there is no non-empty, equally-tagged value in the definition of the request. 
+For every following non-static request in the test case, these default values are used, if there is no non-empty, equally-tagged value in the definition of the request. 
 
 Example:
 ```yaml
@@ -682,11 +682,11 @@ This Action will result in the following request, which will be validated with t
 <tr>
   <td> p_2 </td><td> v_2 </td>
 </tr>
+<tr><td colspan="2"> <b> Static Request </b></tr>
+<tr><td colspan="2"> <b> GET http://www.xceptance.com </b></tr>
 </table>
 
-After this request, a static request to `https://www.xceptance.net` is sent.
-
-Naturally, it is also possible to delete all the (re)defined default values. In this case xlt-nocoding will default back to the internal default values, where that is possible. For deleting the value "_delete_"  is used.
+Naturally, it is also possible to delete all the (re)defined default values. In this case, xlt-nocoding will default back to the internal default values, wherever possible. For deleting a default value, "_delete_"  is used.
 
 ```yaml
 - Name : Delete 
@@ -704,4 +704,4 @@ Naturally, it is also possible to delete all the (re)defined default values. In 
 **Note**:
  * Default Values can be used as soon as they are declared.
  * Default Values can be [variables](#variables). These variables do not get resolved.
- * Default Values are shared between XMLHttpRequests and Actions.
+ * Default Values are shared between XMLHttpRequests and Actions, for example, the default _Name_.
