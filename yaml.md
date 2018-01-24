@@ -464,7 +464,7 @@ XHRs are validated in [the same way as main requests](yaml#responses).
 <a name="variablesandmethods">
 ## Variables & Methods
 
-xlt-nocoding allows to define variables and also to execute predefined functions. The latter relies on Beanshell. See the [Beanshell](Beanshell) page, to fully understand all possibilities.
+xlt-nocoding allows you to define variables and also to execute predefined functions. The latter relies on [Beanshell](http://www.beanshell.org/).
 Once declared and assigned, a variable can be accessed with:
 
 ```yaml
@@ -480,13 +480,13 @@ This construct will be replaced with the return value of the function.
 
 <a name="variables">
 ### Variables
-Depending on where and when variables are declared, you can use them for every test in the project or after the declaration in the file.
+Depending on where and how variables are declared, you can use them for every test in the project or after the declaration in the file.
 
 For declaring variables, there are three possibilities:
 
 * Declare them in the properties and assign a value before the test run.
 * Declare them in the YAML file and assign a value before the test run.
-* Declare them in the YAML file but assign a value during the test run
+* Declare them in the YAML file, but assign a value during the test run
 
 To declare variables in the properties, see [Configuration](Configuration).
 
@@ -526,15 +526,12 @@ During runtime, this will be replaced through:
         Url : http://www.xceptance.com
 ```
 
-To declare a variable in the file, whose value will be assigned during runtime, you have to specify, where and how you want to access the information. This is done in the response and it works similar to the validation declaration:
+To declare a variable in the file, whose value will be assigned during runtime, you have to specify, where and how you want to access the information. This is done in the response:
 
 Example:
 ```yaml
 Response :
         Httpcode : 200
-        Validate :
-            - Validate Something
-                Regex : Some regex
         Store :
             - VariableName : 
                 XPath : "//*[@id='title']"
@@ -542,26 +539,26 @@ Response :
 
 This stores the textual representation of the first element that is selected by the xpath "_//*[@id='title']_" in a variable called "_VariableName_".
 
-So like the validations, the store items need some information:
+Akin to validations, the store items need some information:
 
  ```yaml
 - variable name :
     extraction method : extraction value
 ```
 
-you can use the same extraction methods like in the validations.
+you can use [the same extraction methods](yaml#extractionmethods) as with validations.
 
 
 Notes:
 * A variable is valid for all the code that follows its declaration.
-* Variables in the properties can be used for every testcase that uses the property file.
+* Variables in the properties can be used for every test case, that uses the property file.
 * Variables can be overwritten.
-* Variables that store another variable are resolved before they are stored.
+* Variables, whose _extraction value_ references another variable, are resolved before they are stored.
 
 <a name="methods">
 ### Methods
 
-It is possible to run predefined methods directly from the YAML file. The class of the method must be knows to the Beanshell Interpreter and it must also be static. See the [Beanshell](Beanshell) page on how to add or modify methods.
+It is possible to run predefined methods directly from the YAML file. The class of the method must be known to the Beanshell Interpreter and it must also be static. See the [Beanshell](Beanshell) page on how to add or modify methods.
 
 
 ```yaml
