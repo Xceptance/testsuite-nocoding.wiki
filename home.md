@@ -32,7 +32,7 @@ See the wiki for a basic introduction in using and customizing the TestSuite-NoC
 ### Overview 
 
 The test case are defined in separate files and consist of descriptions of the desired requests as well as information for validating the responses. 
-So far two file formats are supported. There exists a YAML- as well as a CSV-parser for the test-suite, but it is easy to add a parser for another file format. See the (YAML)[YAML] and (CSV)[CSV] sections to learn how to build test cases.
+So far two file formats are supported. There exists a YAML- as well as a CSV-parser for the test-suite, but it is easy to add a parser for another file format. See the [YAML](YAML) and [CSV](CSV) sections to learn how to build test cases.
 
 #### How does it work?
 
@@ -55,7 +55,7 @@ The chart is mainly self-explaining. Test cases are defined in files. Therefore,
 This means, that requests themselves are created dynamically during run time, since they may need information of the previous response.
 
 #### Configuration
-Test cases are configurable within several property files. See (Configuration)[Configuration] on how to configure a test case.
+Test cases are configurable within several property files. See [Configuration](Configuration) on how to configure a test case.
 Test cases must either be in the provided file path, or in the classpath.
 Additionally, you can configure the handling of JavaScript and static content, etc.
 
@@ -68,9 +68,9 @@ In this case you can build a wrapper class for each of the test cases, which mak
 
 #### Getting Started
 
-Read the (Quickstart)[Quickstart] Guide to learn how to make your test-suite run.
-After that, you can take a look in the example folder or read the (Examples)[Examples].
-It might also be helpful to read the (FAQ)[FAQ] to get quick answers to common questions.
+Read the [Quickstart](Quickstart) Guide to learn how to make your test-suite run.
+After that, you can take a look in the example folder or read the [Examples](Examples).
+It might also be helpful to read the [FAQ](FAQ) to get quick answers to common questions.
 
 
 ***
