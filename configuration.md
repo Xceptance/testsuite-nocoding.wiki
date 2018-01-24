@@ -52,6 +52,7 @@ In addition to the XLT properties, testsuite-nocoding expects some extra propert
 Possible values:
  * **dom** : Here the responses are parsed into the DOM. This takes more time.
  * **light** : Here no DOM exists and therefore this mode enables a fast execution of the test cases.
+* Default: `com.xceptance.xlt.nocoding.mode = light`
 
 #### Redirections
 
@@ -62,11 +63,13 @@ Possible values:
 
 * This property expects the TLS version, used by the web client.
 * Possible values are `TLSv1.2`,`TLSv1.1`, ...
+* Default: No TLS
 
 #### Download-Threads
 
 * This property expects an integer value.
 * Uses as much threads as specified by the property, when executing static requests.
+* Default: `com.xceptance.xlt.staticContent.downloadThreads = 4`
 
 <a name="mapping">
 ## Mapping
