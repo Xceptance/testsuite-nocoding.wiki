@@ -37,10 +37,11 @@ In addition to the XLT properties, testsuite-nocoding expects some extra propert
 * **Download-Threads**:`com.xceptance.xlt.staticContent.downloadThreads`
 
 #### Filename
-* The filename is the name of the file with the test definitions. 
-* Every filename must necessarily consist of a name for the test case and the file-type, separated by a dot:
-`filename.filetype`. Internally the xlt-nocoding library decides after evaluating the file-type, which parser should be used.
-* E.g.: `com.xceptance.xlt.nocoding.filename = torder.yml` or `com.xceptance.xlt.nocoding.filename = torder.csv`
+* The filename is the name of the file with the test definitions.
+* A filename must consist of the name for the test case and optionally the file-type, separated by a dot, for example: `filename.filetype`. Internally, the xlt-nocoding library decides after evaluating the file-type, which parser should be used. Therefore, if the file-type is missing, it tries to add all known file-types to the filename.
+* The filename property can also be a path.
+* Examples: `com.xceptance.xlt.nocoding.filename = torder.yml` or `com.xceptance.xlt.nocoding.filename = torder`
+* Default: The [simple class name](https://docs.oracle.com/javase/8/docs/api/java/lang/Class.html#getSimpleName--). 
 
 #### Directory
 * The directory is the relative path, starting from the main project folder and points to the directory where the test definitions are stored.
