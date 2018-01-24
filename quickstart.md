@@ -23,10 +23,11 @@ Before starting, you must fulfill the following requirements:
 
 1. **Download the library**
 
-    Go to the folder where you want to have the library and use `git clone http://gitlab.xceptance.de/ckeiner/xlt-nocoding.git`
+    Go to the folder where you want to have the library and use
+    `git clone http://gitlab.xceptance.de/ckeiner/xlt-nocoding.git`
 
-    * **Open your IDE**
-    * **Import "xlt-nocoding" as an existing project**:
+    1. **Open your IDE**
+    2. **Import "xlt-nocoding" as an existing project**:
 
     Eclipse:
         * Menu Bar -->  File --> Import... --> Existing projects into Workspace
