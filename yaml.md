@@ -283,7 +283,7 @@ The extraction methods are:
     validation method : validation value
 ```
 
-Grabs **all** the response headers with the name "_header name_".
+Grabs **all** response headers with the name "_header name_".
 
 ##### Cookie
 ```yaml
@@ -291,7 +291,7 @@ Grabs **all** the response headers with the name "_header name_".
     Cookie : cookie name
     validation method : validation value
 ```
-Grabs all the response cookies from the header field "_Set-Cookie_" with the name "_cookie name_".
+Grabs all response cookies from the header field "_Set-Cookie_" with the name "_cookie name_".
 
 ##### XPath
 ```yaml
@@ -311,7 +311,7 @@ This requires, that the response content is 'xpathable'. When the running mode i
     Group : integer value
 ```
 
-The `Group` tag is optional and expects an integer value. If it is not defined, this validation extracts all elements, that match the regular expression "_regex_".
+The `Group` tag is optional and expects an integer value. If it is not defined, this validation extracts **all** elements, that match the regular expression "_regex_".
 If `Group` is defined, this validation only extracts the matching group of the regular expression "_regex_".
 
 **Note**: Use JAVA regular expression syntax.
@@ -340,7 +340,7 @@ It is automatically checked, whether the elements exist or not.
     extraction method : extraction value
     Count : integer
 ```
-It is checked whether the amount of selected elements are equal to "_integer_". Therefore `Count` expects an integer as validation value.
+It is checked, whether the amount of extracted elements are equal to "_integer_". Therefore, `Count` expects an integer as validation value.
 
 ##### Text
 ```yaml
@@ -348,7 +348,7 @@ It is checked whether the amount of selected elements are equal to "_integer_". 
     extraction method : extraction value
     Text : some text
 ```
-It is checked whether the textual representation of the selected elements is equal to "_some text_".
+It is checked, whether the textual representation of the selected elements is equal to "_some text_".
 Since it is possible that more elements were selected via Regex, XPath, etc., only the **first** element is validated.
 
 ##### Matches
@@ -363,7 +363,7 @@ Again, since it is possible that more elements were selected via Regex, XPath, e
  
 For instance:
 
-If the selection returns the String: "whitespace               is    evil", it is not equal to the String "whitespace is evil", but it matches the pattern " "whitespace[\\s]*is[\\s]*evil".
+    If the selection returns the String: "whitespace               is    evil", it is not equal to the String "whitespace is evil", but it matches the pattern " "whitespace[\\s]*is[\\s]*evil".
 
 With `Matches`, it is also convenient to check whether several keywords are inside the response or not.
 
@@ -372,7 +372,7 @@ With `Matches`, it is also convenient to check whether several keywords are insi
 <a name="subrequests">
 ## Subrequests
 
-There are two kinds of subrequests, that are supported in xlt-nocoding library:
+There are two kinds of subrequests, that are supported by the xlt-nocoding library:
 * Static content subrequests
 * XmlHttpRequests
 
