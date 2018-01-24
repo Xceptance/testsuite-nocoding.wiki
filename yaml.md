@@ -264,6 +264,7 @@ In the following, the different extraction methods and validation methods are ex
 
 <a name="extractionmethods">
 #### Extraction Methods
+(formerly Selection Modes)
 
 The extraction methods are:
 * XPath
@@ -316,6 +317,8 @@ If `Group` is defined, this validation only extracts the matching group of the r
 
 <a name="validationmethods">
 #### Validation Methods
+(formerly Validation Modes)
+
 The validation methods are:
 * Exists
 * Count
