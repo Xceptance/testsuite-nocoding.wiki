@@ -30,20 +30,20 @@ Before starting, you must fulfill the following requirements:
     2. **Import "xlt-nocoding" as an existing project**:
 
     Eclipse:
-     * Menu Bar -->  File --> Import... --> Existing projects into Workspace
+     * Menu Bar --> File --> Import... --> Existing projects into Workspace
      * Browse to and select "xlt-nocoding" --> Click Finish
 
 2. **Download the testsuite** 
 
-    Go to the folder where you want to have the test-suite and use `git clone http://gitlab.xceptance.de/ckeiner/testsuite-nocoding.git`.
+    Go to the folder where you want to have the test suite and use `git clone http://gitlab.xceptance.de/ckeiner/testsuite-nocoding.git`.
     
     Alternatively download the test-suite as .zip: [Click for Download](https://gitlab.xceptance.de/ckeiner/testsuite-nocoding/repository/archive.zip?ref=master)
 
 3. **Import "testsuite-nocoding" as an existing project**:
 
     Eclipse:
-        * Menu Bar -->  File --> Import... --> Existing projects into Workspace
-        * Browse to and select "testsuite-nocoding" --> Click Finish
+      * Menu Bar -->  File --> Import... --> Existing projects into Workspace
+      * Browse to and select "testsuite-nocoding" --> Click Finish
 
 ***
 <a name="startappserver">
@@ -53,7 +53,7 @@ Now we want to start our sample web-server, which runs the website.
 We use the "posters" app-server, which is shipped together with XLT.
 
 * **Start The Server**
- * Navigate to: \<XLT\>/samples/app-server/bin.
+ * Navigate to: `\<XLT\>/samples/app-server/bin.`
  * Start the app server by using `./start.sh`  or `./start.cmd`, depending on your environment.
 
 * **Check if the app-server is running**:
@@ -92,9 +92,9 @@ If everything is correctly set up, the green JUnit success-bar should appear.
 <a name="testcase">
 ### Write Your Own TestCase
 
-Now that everything is correctly set up, we want to write a custom test case. 
+Now, that everything is correctly set up, we want to write a custom test case. 
 
-At first, we want a test-case, that simply opens the website of the posters shop.
+At first, we want a test case, that simply opens the website of the posters shop.
 
 We proceed in the following steps:
 
@@ -105,13 +105,13 @@ We proceed in the following steps:
 <a name="testdefinitions">
 #### Define the Test Case
 
-In the folder _testsuite-nocoding/config/data_ all the test definition data is located.
-Therefore, we create a new file called:
+We have two choices on where to define the test case. You can either use _testsuite-nocoding/config/data_ or the _classpath_. For now, let's stick to _testsuite-nocoding/config/data_.
+There, we create a new file called:
 
 _hellosuite.yml_   
 
 This file will contain the test definition for our test case.
-In this case, we insert the following lines into the file:
+We insert the following lines into the file:
 
 ```yaml
 
@@ -121,7 +121,8 @@ In this case, we insert the following lines into the file:
         Url : https://localhost:8443/posters/
 ```
 
-You don't need to understand the syntax right now. However, it is explained in the [YAML Section](YAML).
+You don't need to understand the syntax right now. However, the syntax is explained in the [YAML Section](YAML).
+
 The `Name` tag stands for the name of the request and is used to display the result as well as displaying in the error message when something goes wrong. The `Url` tag is simply the URL we want to request.
 
 Save the file.
@@ -129,8 +130,8 @@ Save the file.
 ***
 **Note:**
 
-This is YAML. Therefore take care of whitespace characters!
-[Click for further information](YAML#preparation)
+This is YAML. Therefore, take care to use whitespace characters!
+[Click for further information](YAML#preparation).
 ***
 
 <a name="configuretestcase">
@@ -139,7 +140,7 @@ Next we have to configure the test case.
 
 * **Create A Wrapper Class**
 
- First, we create a wrapper class for the test file. This is not mandatory, but convenient, since it enables us to execute the test case by executing the wrapper class.
+ First, we create a wrapper class for the test file. This is not mandatory, but convenient, since it enables us to execute the test case by simply executing the wrapper class.
 
  Therefore, we create a new class in the package _posters.tests.nocoding_, called: 
 
@@ -148,56 +149,56 @@ Next we have to configure the test case.
  ```java
 package posters.tests.nocoding;
 
-public class HelloSuite extends URLTestCase
+import com.xceptance.xlt.nocoding.api.AbstractNocodingTestCase;
+
+public class HelloSuite extends AbstractNocodingTestCase
 {
 
 }
 ```
-HelloSuite.java extends URLTestCase.java, which is the base class for all test cases.
+HelloSuite.java extends AbstractNocodingTestCase.java, which is the base class for all test cases.
 
 * **Define A Test Case**
 
- Next we have to define a test case and tell the wrapper class its input, which is the file. This is done in the properties file:
+ Next we have to define a test case and tell the wrapper class its input, which is the file _HelloSuite.yml_. This is done in the project.properties file:
 
- * **Open _testsuite-nocing/config/project.properties_**
-  * **Define A Test Case**: 
-     * **Browse to the section: "Test Case Mapping**
-     * **Insert the following line**: 
-       
-       ```
-       com.xceptance.xlt.loadtests.HelloSuite.class = posters.tests.nocoding.HelloSuite
-       ```
+ * **Open _testsuite-nocoding/config/project.properties_**
+ * Browse to the section: "Test Case Mapping"
+ * Insert the following line: 
+   
+    ```
+    com.xceptance.xlt.loadtests.HelloSuite.class = posters.tests.nocoding.HelloSuite
+    ```
 
     This creates a test case with the name "HelloSuite", which is referenced to the class HelloSuite.class.
 
 * **Reference the file**
 
- Now we have to link the test case with the test definition file. For this we add following lines to the 
-_testsuite-nocing/config/project.properties_.
- ```
-#########################################################################
-#
-# Test Case: HelloSuite
-#
-#########################################################################
+    Now we have to link the test case with the test definition file. For this, we add the following lines to the _testsuite-nocoding/config/project.properties_.
+    ```
+    #########################################################################
+    #
+    # Test Case: HelloSuite
+    #
+    #########################################################################
+    
+    HelloSuite.com.xceptance.xlt.nocoding.filename = hellosuite.yml
+    ```
 
-HelloSuite.com.xceptance.xlt.nocoding.filename = hellosuite.yml
-```
+    The block of hash symbols isn't necessary but can be helpful in quickly finding your mappings.
 
- The block of hash symbols isn't necessary but can be helpful in quickly finding your mappings.
-
- Now you can close the _project.properties_.
+    Now you can close the _project.properties_.
 
 <a name="runtestcase">
 #### Run the Test Case
 
-Run the Class _HelloSuite.java_ as JUnit Test.**
-* Right Click onto the class _HelloSuite.java_
+Run the Class _HelloSuite.java_ as JUnit Test.
+* Right click onto the class _HelloSuite.java_
 * Run as --> JUnit Test
 
-If everything went right, you can enjoy the results of this test run under:
+If everything went right, the result of this test run should be visible under:
 
 _testsuite-nocoding/results/HelloSuites.html_
 
 
-With this knowledge, you can now set up your own test cases.
+With this knowledge, you should now be able to set up your own test cases.
