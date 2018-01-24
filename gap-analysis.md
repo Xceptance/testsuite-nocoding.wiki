@@ -1,8 +1,9 @@
 # Gap Analysis
 
-With version 2.0.0 come many changes. For the most part, it is only the backend that has changed. The syntax stayed the same. The old version had some errors that needed fixing. Furthermore, the code wasn't transparent enough and needed quite some time to understand where something happened. Last but not least, certain parts were hard to exchange easily.
+With version 2.0.0 come many changes. For the most part, it is only the backend that has changed. The syntax stayed the same.
+The main goal of 2.0.0 was to provide more transparency and easier adaptability.
 
-In the following sections, we will recount the features of the library and this testsuite. After that, we will describe the requirements for the new version. Finally, we will compare the new version with the old one.
+In the following sections, we will recount the features of the library and the test suite. After that, we will describe the requirements for the new version. Finally, we will compare the new version with the old one.
 
 ## Features
 * Reads test definitions from files. Supported file types:
@@ -30,7 +31,7 @@ In the following sections, we will recount the features of the library and this 
   * ...
 * Allocate and use variables during run time
 * Use Beanshell Commands
-* Use static subrequests and XmlHttpRequests
+* Use Static Subrequests and XmlHttpRequests
 
 ## Requirements for the new version
 * Keep old syntax
@@ -71,4 +72,4 @@ Unfortunately, some of these reworks are very expensive. A faster execution is n
 
 On the other hand, in 2.0.0 the parsing is separated from the execution. Therefore, a better adaptability is achieved as the parser can be easily exchanged.
 The classes have been separated in more packages. In 1.0.0, most of the parsing and executing happened in the package `util.action.*`. Now, there are top level packages for parsing (`parser`), and executing (`scriptItem`). We believe, a better readability has also been achieved with this.
-On another note, a javadoc was generated. Some of the comments used to be less informative. Now, you should have a better understanding of the inner workings when reading a comment.
+On another note, the javadoc was rewritten. In general, the new comments should provide a better understanding of the inner workings, when reading the javadocs.
