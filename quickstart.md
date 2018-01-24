@@ -1,4 +1,4 @@
-This guide will help you to get the testsuite up and running.
+This guide will help you to get the test suite up and running.
 
 * [Setup the Environment](#setup)
  * [Installation](#installation)
@@ -13,7 +13,7 @@ This guide will help you to get the testsuite up and running.
 Before starting, you must fulfill the following requirements:
 * [JDK8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) or higher is installed.
 * [Xceptance LoadTest](http://www.xceptance-loadtest.com/) is installed.
-* An IDE of your choice is installed. (Here we use Eclipse 4.4.2)
+* (Optional) An IDE of your choice (Here we use Eclipse 4.4.2)
 
 <a name="setup">
 ## Setup the Environment
@@ -23,28 +23,26 @@ Before starting, you must fulfill the following requirements:
 
 1. **Download the library**
 
- Go to the folder where you want to have the library and use
-`git clone http://gitlab.xceptance.de/ckeiner/xlt-nocoding.git`
+    Go to the folder where you want to have the library and use `git clone http://gitlab.xceptance.de/ckeiner/xlt-nocoding.git`
 
- * **Open your IDE**
- * **Import "xlt-nocoding" as an existing project**:
+    * **Open your IDE**
+    * **Import "xlt-nocoding" as an existing project**:
 
- Eclipse:
-  * Menu Bar -->  File --> Import... --> Existing projects into Workspace
-  * Browse to and select "xlt-nocoding" --> Click Finish
+    Eclipse:
+        * Menu Bar -->  File --> Import... --> Existing projects into Workspace
+        * Browse to and select "xlt-nocoding" --> Click Finish
 
 2. **Download the testsuite** 
 
- Go to the folder where you want to have the test-suite and use 
-`git clone http://gitlab.xceptance.de/ckeiner/testsuite-nocoding.git`.
-
- Alternatively download the test-suite as .zip: [Click for Download](https://gitlab.xceptance.de/ckeiner/testsuite-nocoding/repository/archive.zip?ref=master)
+    Go to the folder where you want to have the test-suite and use `git clone http://gitlab.xceptance.de/ckeiner/testsuite-nocoding.git`.
+    
+    Alternatively download the test-suite as .zip: [Click for Download](https://gitlab.xceptance.de/ckeiner/testsuite-nocoding/repository/archive.zip?ref=master)
 
 3. **Import "testsuite-nocoding" as an existing project**:
 
- Eclipse:
-  * Menu Bar -->  File --> Import... --> Existing projects into Workspace
-  * Browse to and select "testsuite-nocoding" --> Click Finish
+    Eclipse:
+        * Menu Bar -->  File --> Import... --> Existing projects into Workspace
+        * Browse to and select "testsuite-nocoding" --> Click Finish
 
 ***
 <a name="startappserver">
