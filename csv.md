@@ -16,7 +16,7 @@ Outline:
 <a name="headers">
 ## Headers
 
-The first not commented line of the CSV file defines, where which element is. This header states which row defines which value. The order, in which the headers are defined, is irrelevant.
+The first not commented line of the CSV file defines, where which element is. This header states which row defines which value. The order, in which the headers are defined, is largely irrelevant. The single exceptions are (variables)[#variables].
 
 <table>
 <tr>
@@ -91,11 +91,12 @@ Please note, that you cannot use multiple XPath/RegExp expressions in a single a
 ## Validation
 
 To validate the extracted element, they Keyword `Text` is used. However, the value of `Text` is interpreted as pattern. Thus, the validation method is a [Matches Validator](Yaml#matches).
+Furthermore, the validation name is set to `Validate <ActionName>`. However, should `Name` not be mapped, the validation name will be an empty string.
 
 <a name="variables">
 ## Variables
 
-Variables can also be used. For variables, you need to use a separated header for each variable, depending on the extraction method.
+For variables, you need to use a separated header for each variable, depending on the extraction method.
 
 ```
 ..., xpath1, ...
@@ -109,4 +110,7 @@ Extracts `expression` per XPath and stores the result in `xpath1`.
 ```
 Matches `pattern` and stores the result in `regexp1`.
 
-You can use any number after `xpath` and `regexp`respectively.
+Notes:
+* You can use any string after `xpath` and `regexp`respectively. 
+* Variables are always resolved at the end of the action, regardless of the order of the headers.
+* Variables are resolved in order from the left-most header to the right-most header. Therefore, should the header order be `xpath-12, xpathFourth, xpath-title`, a new value is assigned for `xpath12` before `xpathFourth` is looked at. This means, should `xpathFourth` use `xpath12` in it's extraction expression, then the newly extracted value of `xpath12` is used.
