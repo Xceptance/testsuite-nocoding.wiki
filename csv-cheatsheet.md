@@ -25,8 +25,7 @@
 # A special feature are columns, that start with xpath. You can get any data from the page using
 # these. They will end up in variables with the same name as the column and can be used in any expression later on.
 #
-# When running the light weight based test, instead of using xpath, you should consider regexp. regexp works the same way as xpath. However, if you specify
-# a capturing group, the group data will end up in regexp1[1] or higher.
+# When running the light weight based test, instead of using xpath, you should consider regexp. regexp works the same way as xpath.
 #
 #################################################################################################
 # The header. This is for Dom Mode, because it uses XPath.
