@@ -108,7 +108,7 @@ Extracts `expression` per XPath and stores the result in `xpath1`.
 ..., regexp1, ...
 ..., pattern, ...
 ```
-Matches `pattern` and stores the result in `regexp1`.
+Matches `pattern` and stores the result in `regexp1`. Please note, that **with version 2.0.0 capturing groups do not work!**
 
 If the expression or pattern is empty, the value of the variable does not get overwritten.
 
