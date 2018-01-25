@@ -110,6 +110,8 @@ Extracts `expression` per XPath and stores the result in `xpath1`.
 ```
 Matches `pattern` and stores the result in `regexp1`.
 
+If the expression or pattern is empty, the value of the variable does not change.
+
 Notes:
 * You can use any string after `xpath` and `regexp`respectively. 
 * Variables are always resolved at the end of the action, regardless of the order of the headers.
