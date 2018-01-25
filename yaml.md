@@ -426,7 +426,7 @@ Internally, these subrequests are executed parallel (but can be configured to lo
 See [Configuration](Configuration) on how to configure the handling of static content.
 
 Notes:
-* Watch out, that you do **not** load static content twice. If it is already configured in the properties, you don't need to load them manually here.
+* Watch out, that you do **not** load static content twice. If a site already has static content and it is already configured in the properties, you don't need to load them again with the Static block.
 * The method is always GET.
 * For now, it is not possible to validate a static subrequest.
 
