@@ -110,7 +110,7 @@ Extracts `expression` per XPath and stores the result in `xpath1`.
 ```
 Matches `pattern` and stores the result in `regexp1`.
 
-If the expression or pattern is empty, the value of the variable does not change.
+If the expression or pattern is empty, the value of the variable does not get overwritten.
 
 Notes:
 * You can use any string after `xpath` and `regexp`respectively. 
