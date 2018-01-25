@@ -32,8 +32,7 @@ In addition to the XLT properties, testsuite-nocoding expects some extra propert
 * **Filename**: `com.xceptance.xlt.nocoding.filename`
 * **Directory**: `com.xceptance.xlt.nocoding.directory`
 * **Mode**:`com.xceptance.xlt.nocoding.mode`
-* **Redirections**: `com.xceptance.xlt.nocoding.redirect` 
-* **TLS-Version**:`com.xceptance.xlt.nocoding.TLSVersion`
+* **Redirections**: `com.xceptance.xlt.nocoding.redirect`
 * **Download-Threads**:`com.xceptance.xlt.staticContent.downloadThreads`
 
 #### Filename
@@ -111,8 +110,7 @@ The following is a list of properties, that can be configured for test case spec
 * **Filename**: `com.xceptance.xlt.nocoding.filename`
 * **Directory**: `com.xceptance.xlt.nocoding.directory`
 * **Mode**:`com.xceptance.xlt.nocoding.mode`
-* **Redirections**: `com.xceptance.xlt.nocoding.redirect` 
-* **TLS-Version**:`com.xceptance.xlt.nocoding.TLSVersion`
+* **Redirections**: `com.xceptance.xlt.nocoding.redirect`
 * **Javascript**:`com.xceptance.xlt.javaScriptEnabled`
 * **CSS**: `com.xceptance.xlt.cssEnabled`
 * **Static Content**: `com.xceptance.xlt.loadStaticContent`
