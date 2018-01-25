@@ -1,5 +1,11 @@
 [Beanshell](http://www.beanshell.org/) commands can be used via [variables](yaml#variables). Most of this section does not rely on programming knowledge. However, if you wish to extend the list of commands, some programming knowledge may be helpful.
 
+* [Available commands](#available)
+* [Using more commands](#moreCommands)
+  * [Static commands](#staticCommands)
+  * [Non-static commands](#nonStaticCommands)
+
+<a name="available">
 #### Available commands
 
 Here is a list of all available commands:
@@ -16,13 +22,18 @@ Here is a list of all available commands:
 * `${DATA.}`: For methods starting with _DATA_, take a look at [the GeneralDataProvider](https://lab.xceptance.de/releases/xlt/latest/apidoc/). All methods are useable by simply writing `${DATA.<methodName>}` and exchanging _<methodName>_ with the name of the method you want to use. Don't forget the parameters!
 * `${DATE.}`: Methods starting with _DATE_ rely on [java.util.Date](https://docs.oracle.com/javase/8/docs/api/java/util/Date.html). Therefore, we recommend to take a look at available methods.
 
-#### Use static methods
+<a name="moreCommands">
+### Using more commands
+
+<a name="staticCommands">
+#### Static commands
 
 Static methods can simply be used. However, you need to specify the full path to the class (including packages). Therefore, assume you want to use `Random.nextInt()`, you have to specify it like this:
 ```java.util.Random.nextInt()```
 since the Random.class is in the package `java.util`.
 
-#### Add new non-static commands
+<a name="nonStaticCommands">
+#### Non-static commands
 
 To add new commands, you need a class, that adds the functionality as static method, and register it with Beanshell. 
 
