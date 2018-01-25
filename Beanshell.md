@@ -32,6 +32,7 @@ Static methods can simply be used. However, you need to specify the full path to
 ```java.util.Random.nextInt()```
 since the Random.class is in the package `java.util`.
 
+
 <a name="nonStaticCommands">
 #### Non-static commands
 
