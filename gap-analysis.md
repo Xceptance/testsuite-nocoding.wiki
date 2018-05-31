@@ -46,7 +46,7 @@ The following chart only lists the discrepancies between 1.0.0 and 2.0.0
 <table>
 <tr>
 <th>Feature</th>
-<th>1.0.0</th>
+<th>1.1.0-snapshot</th>
 <th>2.0.0</th>
 </tr>
 
