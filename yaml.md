@@ -143,6 +143,9 @@ The following is an example for a request, that uses all the possible keywords:
         Parameters : 
             - parameter_1 : value_1
             - parameter 2 : value_2
+        Cookies : #optional
+            - cookie_1 : value_1
+            - cookie_2 : value_2
         Headers : 
             - header_1 : value_1
             - header_2 : value_2
@@ -157,6 +160,7 @@ The following is an example for a request, that uses all the possible keywords:
 * **Encode-Parameters**: If true, the request parameters get URL-encoded.
 * **Parameters**: The request parameters. If the method is GET or GET-alike, the parameters are added to the URL. Otherwise, if the method is POST or POST-alike, the parameters are treated as POST-parameters.
 Default parameters can be overwritten but are added to every request regardless.
+* **Cookies**: The cookies for this request. Default cookies are added to every request, but can be overwritten.
 * **Headers**: The request headers. Default headers are added to every request, but can be overwritten.
 * **Body**: The request body. Only allowed in POST or POST-alike requests.
 * **Encode-Body**: If true, the request body gets URL-encoded.
@@ -186,6 +190,9 @@ Default parameters can be overwritten but are added to every request regardless.
 </tr>
 <tr>
   <td>Parameters</td><td> List of parameters </td> <td> optional </td> <td> none </td>
+</tr>
+<tr>
+  <td>Cookies</td><td> List of headers </td> <td> optional </td> <td> none </td>
 </tr>
 <tr>
   <td>Headers</td><td> List of headers </td> <td> optional </td> <td> none </td>
