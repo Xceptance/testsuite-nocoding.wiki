@@ -4,15 +4,18 @@
 #########################################
 
 - Action :
-    Name : Cheataction  #mandatory but can be defaulted
-    Request :    #mandatory if the Url isn't defaulted
-        Url : http://www.xceptance.com  #mandatory but can be defaulted
+    Name : Cheataction  #mandatory
+    Request :    #mandatory
+        Url : http://www.xceptance.com  #mandatory
         Method : POST #HTTPMETHOD, default = GET
         Xhr : false #Boolean, default = false
         Encode-Parameters : false #Boolean, default = true
         Parameters : #optional
             - parameter_1 : value_1
             - parameter 2 : value_2
+        Cookies : #optional
+            - cookie_1 : value_1
+            - cookie_2 : value_2
         Headers : #optional
             - header_1 : value_1
             - header_2 : value_2
@@ -33,27 +36,20 @@
                 Count : value
             - validation_name_3 :
                 Regex : value
+                Text : value
             - validation_name_4 :
-                Regex : value
-                Text : value
+                Header : value
             - validation_name_5 :
-                Regex : value
+                Header : value
                 Text : value
-                Group : value     
             - validation_name_6 :
                 Header : value
-            - validation_name_7 :
-                Header : value
-                Text : value
-            - validation_name_8 :
-                Header : value
                 Count : value
-            - validation_name_9 :
+            - validation_name_7 :
                 Cookie : value
-            - validation_name_10 :
+            - validation_name_8 :
                 Cookie : value
                 Matches : value
-            # and more...
 
         Store : #Optional
             - variable_1 :
@@ -94,10 +90,6 @@
     - header_2 : value
     - header_3 : value
 
-- Cookies :
-    - cookie_name_1 : value
-    - cookie_name_2 : value
-
 - Parameters :
     - p_1 : v_1
     - p_2 : v_2    
@@ -105,11 +97,13 @@
 
 #Delete default values
 - Cookies : delete
-- Headers : delete
+- Variables : delete
+- Header : delete
 - Httpcode : delete
 - Url : delete
 - Method : delete
 - Xhr : delete
+
 
 
 ```
