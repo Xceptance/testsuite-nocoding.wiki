@@ -192,7 +192,7 @@ Default parameters can be overwritten but are added to every request regardless.
   <td>Parameters</td><td> List of parameters </td> <td> optional </td> <td> none </td>
 </tr>
 <tr>
-  <td>Cookies</td><td> List of headers </td> <td> optional </td> <td> none </td>
+  <td>Cookies</td><td> List of cookies </td> <td> optional </td> <td> none </td>
 </tr>
 <tr>
   <td>Headers</td><td> List of headers </td> <td> optional </td> <td> none </td>
