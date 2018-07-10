@@ -161,6 +161,7 @@ The following is an example for a request, that uses all the possible keywords:
 * **Parameters**: The request parameters. If the method is GET or GET-alike, the parameters are added to the URL. Otherwise, if the method is POST or POST-alike, the parameters are treated as POST-parameters.
 Default parameters can be overwritten but are added to every request regardless.
 * **Cookies**: The cookies for this request. Default cookies are added to every request, but can be overwritten.
+Note, that the cookies are set at the `WebClient`. Thus, they are sent with every request with the same URL.
 * **Headers**: The request headers. Default headers are added to every request, but can be overwritten.
 * **Body**: The request body. Only allowed in POST or POST-alike requests.
 * **Encode-Body**: If true, the request body gets URL-encoded.
