@@ -629,7 +629,7 @@ Example:
     - header_2 : value
 
 - Cookies :
-    - cookieName : value
+    - cookieName : value; domain=*.xceptance.com
 
 - Parameters :
     - p_1 : v_1
@@ -694,6 +694,12 @@ This Action will result in the following request, which will be validated with t
 <tr><td colspan="2"> <b> GET http://www.xceptance.com </b></tr>
 </table>
 
+***
+**Note:**
+Default Headers and Cookies are stored in the `WebClient`.
+Further, default cookies need the domain attribute to be saved. Any default cookie that misses the domain attribute is ignored.
+***
+
 Naturally, it is also possible to delete all the (re)defined default values. In this case, xlt-nocoding will default back to the internal default values, wherever possible. For deleting a default value, "_delete_"  is used.
 
 ```yaml
@@ -711,5 +717,5 @@ Naturally, it is also possible to delete all the (re)defined default values. In 
 
 **Note**:
  * Default Values can be used as soon as they are declared.
- * Default Values can be [variables](#variables). These variables do not get resolved.
+ * Default Values that are [variables](#variables) are resolved before they are stored. However, with the exception of headers and cookies, every default value gets resolved once more when it is needed.
  * Default Values are shared between XMLHttpRequests and Actions, for example, the default _Name_.
