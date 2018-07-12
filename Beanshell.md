@@ -38,7 +38,7 @@ since the Random.class is in the package `java.util`.
 <a name="nonStaticCommands">
 #### Non-static commands
 
-To add new commands, you need a class, that adds the functionality as static method, and register it with Beanshell. 
+To add new commands, you need a class, that adds the functionality as static method, and register it with Beanshell Interpreter. 
 
 Assume, that you need a method, that returns a random number between a minimum and a maximum. You want to receive a random number with the following command: `${MYRANDOMNUMBER.getRandomNumberBetween(minimum, maximum)}`
 
