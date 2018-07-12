@@ -1,4 +1,4 @@
-This pages simply lists some sample code without detailed information to demonstrate the basic functionalities of the testsuite. 
+This pages lists some sample code without detailed information to demonstrate the basic functionalities of the test suite. 
 
 **Examples in YAML-Style:**
  * [Simple YAML Example](#yaml_simple_example)
@@ -12,7 +12,7 @@ This pages simply lists some sample code without detailed information to demonst
 
 <a name="yaml_simple_example">
 ## Simple YAML Example
-A simple test case, defined in YAML syntax:
+A simple test case defined with the library's YAML syntax looks like this:
 
 ```yaml
 - Action:
@@ -45,8 +45,8 @@ Based on this definition, the following HTTP request is constructed and fired:
 </tr>
 </table>
 
-You can see, that the testsuite automatically adds some default headers to the specified request, which accelerates the creation of requests. The default method is GET. You can change every default value.
-For the response, the testsuite expects a response with the Status Code 200, which is also defaulted.
+You can see, that the test suite automatically adds some default headers to the specified request, which accelerates the creation of requests. The default method is GET since it wasn't defined otherwise.
+For the response, the test suite expects a HTTP response with Status Code 200, which is also defaulted.
 The `${host}` tag is a variable, which is predefined in the properties and resolved internally.
 
 <a name="yaml_advanced">
@@ -172,15 +172,15 @@ Every validation has a 'name', an 'extraction method' to grab elements and a 'va
     XPath : "//*[@id='topCategory0']/h4/a"
     Text : World of Nature
 ```
-The validation with the name "<i>Validate Navigation Item Name</i>" grabs the HTML element with the XPath ``//*[@id='topCategory0']/h4/a`` and checks, whether its content equals the text "<i>World of Nature</i>".
+The validation with the name "<i>Validate Navigation Item Name</i>" extracts the HTML element which can be identified with the XPath expression ``//*[@id='topCategory0']/h4/a`` and checks, whether its content equals the text "<i>World of Nature</i>".
 
-See the [Validation](YAML#responses) site for a detailed explanation of the single extraction and validation methods.
+See the [Validation](YAML#responses) section for a detailed explanation of the single extraction and validation methods.
 
 <a name="yaml_subrequests">
 ## Subrequests
-The testsuite makes a distinction between 'general requests', like the one above, 'XMLHttpRequest' and 'static requests'  (see [Requests](YAML#request)).
+The test suite makes a distinction between 'general requests', like the one above, 'XMLHttpRequest' and 'static requests'  (see [Requests](YAML#request)).
 
-Therefore, if you want to load some additional static content, or send a XMLHttpRequest, which all refer to another request, the testsuite offers a way to define subrequests.
+Therefore, if you want to load some additional static content, or send a XMLHttpRequest, which all refer to another request, the test suite offers a way to define such subrequests.
 
 ```yaml
 - Action :
@@ -207,13 +207,15 @@ Therefore, if you want to load some additional static content, or send a XMLHttp
             - ${host}/posters/assets/img/products/Food/Sweets/Sweets_1.jpg
 ```
 
-For the XHR request, all the necessary headers are set automatically. But in contrast to the usual request, the response may not be parsed into the DOM.
+For a XHR request, all the necessary headers are set automatically. But in contrast to the usual request, the response may not be parsed into the DOM.
 
 Static request can be loaded parallel, which is fast, but they cannot be validated.
 
-Note:
-A 'general request' can also be a XHR request. The response is not parsed into the DOM, too. Therefore, the XLT result browser either takes a blank page or if there was a 'general request', that wasn't an XHR, the response to the last non-XHR request as screenshot for the result screen.
+***
+**Note**:
 
+A 'general request' can also be a XHR request. The response is not parsed into the DOM, too. Therefore, the XLT result browser either takes a blank page or if there was a 'general request', that wasn't an XHR, the response to the last non-XHR request as screenshot for the result screen.
+***
 
 <a name="csv_simple">
 ###Simple CSV Example
