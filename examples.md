@@ -218,9 +218,9 @@ A 'general request' can also be a XHR request. The response is not parsed into t
 ***
 
 <a name="csv_simple">
-###Simple CSV Example
+## Simple CSV Example
 
-With this test case a lot of request are fired with nearly a minimal description. Only the HTTP-Statuscode is validated.
+With the following test case a lot of request are fired with nearly a minimal description. Only the HTTP Status Code is validated.
 
 ```ruby
 Name,URL,ResponseCode
@@ -233,10 +233,11 @@ ProductDetailView,"${host}/posters/productDetail/Selfmade%20Mac%20and%20Cheese?p
 ```
 
 <a name="csv_complex">
-###Complex CSV Example
+## Complex CSV Example
 
 The following test case is more complex.
-It is really compact and fast to write down. Unfortunately, it is also much harder to read than YAML. A user goes to the online-shop, browses for a product and finally buys it.
+It is really compact and fast to write down. Unfortunately, it is also much harder to read than YAML. 
+The scenario depicts a user, which visits an online-shop, browses for a product and finally buys it.
 
 ```ruby
 # Just load the homepage
