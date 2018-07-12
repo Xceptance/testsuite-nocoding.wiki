@@ -19,8 +19,8 @@ Here is a list of all available commands:
 * `${RANDOM.Email()}`: Returns a string, that specifies an email. The local-part is 5 characters long. The domain is also 5 characters long and has a ".com" at the end
 * `${RANDOM.Email(int)}`: Like _${RANDOM.Email()}_, but the number of characters for the local-part and domain is the same as the provided argument.
 * `${RANDOM.Email(int, int)}`: Like _${RANDOM.Email()}_, but the number of characters for the local-part is the same as the first argument, and the number of characters for the domain is the same as the last argument.
-* `${DATA.}`: For methods starting with _DATA_, take a look at [the GeneralDataProvider](https://lab.xceptance.de/releases/xlt/latest/apidoc/). All methods are useable by simply writing `${DATA.<methodName>}` and exchanging _<methodName>_ with the name of the method you want to use. Don't forget the parameters!
-* `${DATE.}`: Methods starting with _DATE_ rely on [java.util.Date](https://docs.oracle.com/javase/8/docs/api/java/util/Date.html). Therefore, we recommend to take a look at available methods.
+* `${DATA.}`: For methods starting with _DATA_, take a look at the [GeneralDataProvider](https://lab.xceptance.de/releases/xlt/latest/apidoc/com/xceptance/xlt/api/data/GeneralDataProvider.html). All methods are useable by simply writing `${DATA.<methodName>}` and exchanging _<methodName>_ with the name of the method you want to use. Don't forget the parameters!
+* `${DATE.}`: Methods starting with _DATE_ rely on [java.util.Date](https://docs.oracle.com/javase/8/docs/api/java/util/Date.html). Therefore, take a look at the class to see all available methods.
 
 <a name="moreCommands">
 ### Using more commands
@@ -28,7 +28,7 @@ Here is a list of all available commands:
 <a name="staticCommands">
 #### Static commands
 
-Static methods can simply be used. However, you need to specify the full path to the class (including packages). Therefore, assume you want to use `Random.nextInt()`, you have to specify it like this:
+Static methods can easily be used. However, you need to specify the full path to the class (including packages). Therefore, assume you want to use `Random.nextInt()`, you have to specify it like this:
 ```
 java.util.Random.nextInt()
 ```
