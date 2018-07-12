@@ -2,8 +2,8 @@ This test suite is a standard XLT test suite. If you already know, how to work w
 
 * See the [Requirements](Requirements).
 * Clone this test suite or download an archive.
-* Compile it with MAven or simply let your IDE do it (adjust the build path):
-  * `$> cd $> mvn compile`
+* Compile it with Maven or simply let your IDE do it (adjust the build path):
+  * `mvn compile`
 
 * Tell your master controller about the test suite:
  * Open the file `<xlt>/config/mastercontroller.properties`.
