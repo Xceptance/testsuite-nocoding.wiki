@@ -1,4 +1,4 @@
-This site introduces the basic configuration properties for the TestSuite-NoCoding. In the first part, the xltnocoding specific properties are explained.
+This site introduces the basic configuration properties for the TestSuite-NoCoding. In the first part, the xlt-nocoding specific properties are explained.
 In the second part, the test case mapping is introduced, where individual properties can be mapped onto individual test cases:
 
 * [Basics](#basic)
