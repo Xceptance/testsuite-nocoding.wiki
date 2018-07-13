@@ -625,9 +625,8 @@ The following list shows which values can have a default value and how it works:
     - https://www.xceptance.net
 ```
 
-For every following non-static request in the test case, these default values are used, if there is no non-empty, equally-tagged value in the definition of the request. 
+For every following non-static request in the test case, these default values are used, if there is no non-empty, equally-tagged value in the definition of the request like the following example shows:
 
-Example:
 ```yaml
 
 - Httpcode : 302
@@ -704,10 +703,8 @@ This Action will result in the following request, which will be validated with t
 <tr><td colspan="2"> <b> GET http://www.xceptance.com </b></tr>
 </table>
 
-***
 **Note:**
 Default Headers and Cookies are stored in the `WebClient`.
-***
 
 ##### Default Cookie Handling
 
