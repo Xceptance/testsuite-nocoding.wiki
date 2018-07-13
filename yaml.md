@@ -21,6 +21,8 @@ Outline:
  * [Variables](#variables)
  * [Methods](#methods)
 * [Default Values](#default)
+ * [Define Default Values](#defineDefault)
+ * [Deleting Default Values](#deleteDefault)
 
 ***
 
@@ -589,9 +591,13 @@ ${RANDOM.String(x, s)} # a random string with length x. Contains characters from
 See the [Beanshell](Beanshell) page for a collection of usable methods.
 
 <a name="default">
-### Default Values
+## Default Values
 
-xlt-nocoding works with default values to accelerate the process of creating test cases. However, these default values can be changed for every test case. It is also possible to add default values, which didn't exist before (as long as they can have a default value). The following list shows which values can have a default value and how it works:
+xlt-nocoding works with default values to accelerate the process of creating test cases. However, these default values can be changed for every test case. It is also possible to add default values, which didn't exist before (as long as they can have a default value).
+
+<a name="defineDefault">
+### Define Default Values
+The following list shows which values can have a default value and how it works:
 
 ```yaml
 # Define new default values:
@@ -613,7 +619,7 @@ xlt-nocoding works with default values to accelerate the process of creating tes
     - p_2 : v_2
 
 - Cookies :
-    - name_1 : value_1; domain=*.xceptance.net   
+    - name_1 : value_1; domain=*.xceptance.net # domain is required
 
 - Static :
     - https://www.xceptance.net
@@ -633,7 +639,7 @@ Example:
     - header_2 : value
 
 - Cookies :
-    - cookieName : value; domain=*.xceptance.net
+    - cookieName : value; domain=*.xceptance.net # domain is required
 
 - Parameters :
     - p_1 : v_1
@@ -701,8 +707,14 @@ This Action will result in the following request, which will be validated with t
 ***
 **Note:**
 Default Headers and Cookies are stored in the `WebClient`.
-Further, default cookies need the domain attribute to be saved. Any default cookie that misses the domain attribute is ignored.
 ***
+
+###### Default Cookie Handling
+
+Further, default cookies need the domain attribute to be saved. Any default cookie that misses the domain attribute is ignored.
+
+<a name="deleteDefault">
+### Deleting Default Values
 
 Naturally, it is also possible to delete all the (re)defined default values. In this case, xlt-nocoding will default back to the internal default values, wherever possible. For deleting a default value, "_delete_"  is used.
 
