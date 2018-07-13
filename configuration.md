@@ -1,4 +1,4 @@
-This site introduces the basic configuration properties for the TestSuite-NoCoding. In the first part, the xlt-nocoding specific properties are explained.
+This site introduces the basic configuration properties for the testsuite-nocoding. In the first part, the xlt-nocoding specific properties are explained.
 In the second part, the test case mapping is introduced, where individual properties can be mapped onto individual test cases:
 
 * [Basics](#basic)
@@ -27,7 +27,7 @@ The following explains what is done differently or additionally to the usual tes
 <a name="basic">
 ## Basic Configuration
 
-In addition to the XLT properties, TestSuite-NoCoding expects some extra properties:
+In addition to the XLT properties, testsuite-nocoding expects some extra properties:
 
 * **Filename**: `com.xceptance.xlt.nocoding.filename`
 * **Directory**: `com.xceptance.xlt.nocoding.directory`
