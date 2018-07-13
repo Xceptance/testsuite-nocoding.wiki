@@ -2,8 +2,8 @@ If you wish to run the test suite as load test, you need Xceptance LoadTest (XLT
 
 * [Xceptance LoadTest](http://www.xceptance-loadtest.com/)
 * [JDK8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) or higher
-* Maven
-* (optional) Eclipse or any other Java IDE
+* [Maven](https://maven.apache.org/)
+* (optional) [Eclipse](https://www.eclipse.org/) or any other Java IDE
 
 ### Maven Dependencies
 
