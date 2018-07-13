@@ -1,4 +1,4 @@
-This guide will help you to get the test suite up and running.
+This guide will help you to get the test suite up and running in Eclipse.
 
 * [Setup the Environment](#setup)
  * [Installation](#installation)
@@ -23,20 +23,20 @@ All requirements are listed in [Requirements](requirements).
 
     Go to the folder where you want to have the test suite and use `git clone git@github.com:Xceptance/testsuite-nocoding.git`.
     
-    Alternatively download the test-suite as .zip: [Click for Download](https://github.com/Xceptance/testsuite-nocoding/archive/master.zip)
+    Alternatively download the test suite as .zip: [Click for Download](https://github.com/Xceptance/testsuite-nocoding/archive/master.zip)
 
 2. **Import "testsuite-nocoding" as an existing project**:
 
     Eclipse:
-      * Menu Bar -->  File --> Import... --> Existing projects into Workspace
-      * Browse to the test suite and select "testsuite-nocoding" --> Click Finish
+      * Menu Bar -->  File --> Import... --> Existing Maven Projects
+      * Browse to the test suite and select "/pom.xml com.xceptance:testsuite-nocoding:x.x.x:jar" --> Click Finish
 
 ***
 <a name="startappserver">
 #### Start The App Server
 
 Now we want to start our sample web server, which runs the website.
-We use the "posters" app server, which is shipped together with XLT.
+We use the "posters" app server, which is shipped together with XLT, so you might wish to download it.
 
 * **Start The Server**
  * Navigate to: `\<XLT\>/samples/app-server/bin.`
