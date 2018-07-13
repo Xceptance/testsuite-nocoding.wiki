@@ -68,7 +68,7 @@ Moreover, it is possible to define 'global' variables, for example the host conf
 
 #### Execution
 
-You can execute the test suite within XLT, but it is also possible to execute it separately. 
+You can execute the test suite as an XLT load test but it is also possible to execute it inside your IDE.
 Simply create a wrapper class for each of the test cases. This also makes them more configurable and easier to execute.
 
 #### Getting Started
