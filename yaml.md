@@ -2,7 +2,7 @@
 
 YAML (YAML Ain't Markup Language) is a markup language with focus on readability and structures all data in lists, associative lists and scalars. Furthermore, there are some extra [features](http://learnxinyminutes.com/docs/yaml/). It may be helpful to read the [YAML wiki](https://en.wikipedia.org/wiki/YAML). 
 
-testsuite-nocoding offers a way to define requests as well as validations in YAML style.
+Testsuite-nocoding offers a way to define requests as well as validations in YAML style.
 
 There is also a [Cheatsheet](yaml-cheatsheet) for the YAML Syntax.
 
@@ -17,6 +17,7 @@ Outline:
  * [Static requests](#staticrequests)
  * [XmlHttpRequests](#xhr)
 * [Variables & Methods](#variablesandmethods)
+ * [Accessing Variables](#accessVariables)
  * [Variables](#variables)
  * [Methods](#methods)
 * [Default Values](#default)
@@ -29,19 +30,20 @@ Outline:
 
 YAML uses whitespace indentation to denote structures, but **tab characters are never allowed**.
 
-To avoid hidden tab characters or whitespaces, you should properly configure your editor. Among other things, there are two things you can do in eclipse:
+To avoid hidden tab characters or whitespaces, you could configure your editor. Among others, there are two things you can do in eclipse:
 * Get [**YEdit**](http://marketplace.eclipse.org/content/yedit), a free plugin, which offers:
  * YAML Syntax checking and highlighting. 
  * Auto-indenting and comment toggling.
  * Go to Window > Preferences > YEdit Preferences > Insert '4' into the field "Spaces per tab". which replaces every tab through 4 empty spaces.
-* Alternatively let eclipse display whitespace characters:
+
+* Alternatively, let eclipse display whitespace characters:
  * Go to Window > Preferences > General > Editors > Text Editors
  * Click check box "Show whitespace characters".
 
 <a name="actions">
 ## Actions
 
-In the nocoding-YAML-Style the information for a request, its validation as well as its subrequests are organized within an `Action`:
+In the library YAML-Style the information for a request, its validation as well as its subrequests are organized within an `Action`:
 
 ```yaml
 - Action :
@@ -161,7 +163,7 @@ The following is an example for a request, that uses all the possible keywords:
 * **Parameters**: The request parameters. If the method is GET or GET-alike, the parameters are added to the URL. Otherwise, if the method is POST or POST-alike, the parameters are treated as POST-parameters.
 Default parameters can be overwritten but are added to every request regardless.
 * **Cookies**: The cookies for this request. Default cookies are added to every request, but can be overwritten.
-Note, that the cookies are set at the `WebClient`. Thus, they are sent with every request with the same URL.
+Note, that the cookies are set at the `WebClient`. Thus, they are sent with every request to the same URL.
 * **Headers**: The request headers. Default headers are added to every request, but can be overwritten.
 * **Body**: The request body. Only allowed in POST or POST-alike requests.
 * **Encode-Body**: If true, the request body gets URL-encoded.
@@ -267,7 +269,7 @@ Example:
     Count : 13
 ```
 
-The name of the validation is "_Count Subcategory Items_". The testsuite first extracts the elements from the response body, specified by the xpath = "_//*[@id='categoryMenu']//ul[@class='dropdown-menu']/li_". Then, it counts the selected elements and compares if the resulting amount is equal to "_13_".
+The name of the validation is "_Count Subcategory Items_". The test suite first extracts the elements from the response body, specified by the xpath = "_//*[@id='categoryMenu']//ul[@class='dropdown-menu']/li_". Then, it counts the selected elements and compares if the resulting amount is equal to "_13_".
 
 In the following, the different extraction methods and validation methods are explained:
 
@@ -309,7 +311,7 @@ Grabs all response cookies from the header field "_Set-Cookie_" with the name "_
 ```
 
 This extraction method is kind of divisive. xlt-nocoding extracts **all** elements, that can be identified by the XPath "_xpath_", which is convenient. 
-This requires, that the response content is 'xpathable'. When the running mode is 'dom', then all the responses are automatically parsed into a DOM and it is easy to select elements by XPath. If the running mode is 'light', the response content is **not** parsed into the a DOM. However, XPath is still available in 'light' mode. A DOM is created on demand and stored (so that you can use two XPath extractions and only build the DOM once per Response). Building a DOM is **expensive and takes long**, so keep that in mind when using XPath in 'light' mode.
+This requires that the response content is 'xpathable'. When the running mode is 'dom', then all the responses are automatically parsed into a DOM and it is easy to select elements by XPath. If the running mode is 'light', the response content is **not** parsed into the a DOM. However, XPath is still available in 'light' mode. A DOM is created on demand and stored (so that you can use two XPath extractions and only build the DOM once per Response). Building a DOM is **expensive and takes long**, so keep that in mind when using XPath in 'light' mode.
 
 ##### Regex
 ```yaml
@@ -386,7 +388,7 @@ There are two kinds of subrequests, that are supported by the xlt-nocoding libra
 
 Both are listed under the tag `Subrequests`.
 
-Static content requests can be used to create additional load by loading javascript, css, images, fonts, etc. to simulate real browsers, but they can **not** be validated.
+Static content requests can be used to create additional load by loading Javascript, CSS, images, fonts, etc. to simulate real browsers, but they can **not** be validated.
 
 XMLHttpRequest instead are created the same way, usual requests are created and can be validated.
 
@@ -473,32 +475,38 @@ XHRs are validated in [the same way as main requests](yaml#responses).
 ## Variables & Methods
 
 xlt-nocoding allows you to define variables and also to execute predefined functions. The latter relies on [Beanshell](http://www.beanshell.org/).
+
+<a name="accessVariables">
+### Accessing Variables
+
 Once declared and assigned, a variable can be accessed with:
 
 ```yaml
 ${variable name}
 ```
-This construct will then be replaced with the value of the variable during run time.
+This construct will then be replaced with the value of the variable during the running time.
 
-For a function it works similar.
+For a function, it works similar.
 ```yaml
 ${ClassName.methodName()}
 ```
 This construct will be replaced with the return value of the function.
 
+
 <a name="variables">
 ### Variables
+
 Depending on where and how variables are declared, you can use them for every test in the project or after the declaration in the file.
 
 For declaring variables, there are three possibilities:
 
 * Declare them in the properties and assign a value before the test run.
-* Declare them in the YAML file and assign a value before the test run.
-* Declare them in the YAML file, but assign a value during the test run
+* Declare them in the YAML file and assign a constant value during the test run.
+* Declare them in the YAML file and assign a value extracted from the HTTP response during the test run.
 
 To declare variables in the properties, see [Configuration](Configuration).
 
-To declare variables in the YAML file, use the keyword `Store`:
+To declare constant variables in the YAML file, you can use the top-level keyword `Store`:
 
 ```yaml
 - Store :
@@ -514,9 +522,7 @@ Example:
     - name : Open homepage
 ```
 
-To access a variable, you then have to use: `${` + variable Name + `}`. 
-
-For instance, you can use the declared variables above to create an `Action`:
+For instance, you can use the declared variables above to create the following Action:
 
 ```yaml
 - Action:
@@ -525,7 +531,7 @@ For instance, you can use the declared variables above to create an `Action`:
         Url : ${url}
 ```
 
-During runtime, this will be replaced through:
+During the running time, the Action above is equal to the following request:
 
 ```yaml
 - Action:
@@ -534,7 +540,7 @@ During runtime, this will be replaced through:
         Url : http://www.xceptance.com
 ```
 
-To declare a variable in the file, whose value will be assigned during runtime, you have to specify, where and how you want to access the information. This is done in the response:
+To declare a variable in the file, whose value will be extracted from the HTTP response, you have to specify how you want to access the information. This is done in the response:
 
 Example:
 ```yaml
@@ -547,15 +553,14 @@ Response :
 
 This stores the textual representation of the first element that is selected by the xpath "_//*[@id='title']_" in a variable called "_VariableName_".
 
-Akin to validations, the store items need some information:
+More generally, response-level store items are defined like this:
 
  ```yaml
 - variable name :
     extraction method : extraction value
 ```
 
-you can use [the same extraction methods](yaml#extractionmethods) as with validations.
-
+Like validations, [the same extraction methods](yaml#extractionmethods) are available here.
 
 Notes:
 * A variable is valid for all the code that follows its declaration.
@@ -567,7 +572,6 @@ Notes:
 ### Methods
 
 It is possible to run predefined methods directly from the YAML file. The class of the method must be known to the Beanshell Interpreter and it must also be static. See the [Beanshell](Beanshell) page on how to add or modify methods.
-
 
 ```yaml
 ${ClassName.methodName()}
@@ -604,12 +608,12 @@ xlt-nocoding works with default values to accelerate the process of creating tes
     - header_2 : value
     - header_3 : value
 
-- Cookies :
-    - cookieName : value
-
 - Parameters :
     - p_1 : v_1
-    - p_2 : v_2    
+    - p_2 : v_2
+
+- Cookies :
+    - name_1 : value_1; domain=*.xceptance.net   
 
 - Static :
     - https://www.xceptance.net
@@ -629,7 +633,7 @@ Example:
     - header_2 : value
 
 - Cookies :
-    - cookieName : value; domain=*.xceptance.com
+    - cookieName : value; domain=*.xceptance.net
 
 - Parameters :
     - p_1 : v_1
@@ -716,6 +720,6 @@ Naturally, it is also possible to delete all the (re)defined default values. In 
 ```
 
 **Note**:
- * Default Values can be used as soon as they are declared.
+ * Default Values are used as soon as they are declared.
  * Default Values that are [variables](#variables) are resolved before they are stored. However, with the exception of headers and cookies, every default value gets resolved once more when it is needed.
- * Default Values are shared between XMLHttpRequests and Actions, for example, the default _Name_.
+ * Default Values are shared between XMLHttpRequests and Actions, for example, the default _Name_ and _Url_.
