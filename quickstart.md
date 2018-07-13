@@ -10,10 +10,8 @@ This guide will help you to get the test suite up and running.
  * [Run the Test Case](#runtestcase)
 
 ##### Requirements
-Before starting, you must fulfill the following requirements:
-* [JDK8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) or higher is installed.
-* [Xceptance LoadTest](http://www.xceptance-loadtest.com/) is installed.
-* (Optional) An IDE of your choice (Here we use Eclipse 4.4.2)
+
+All requirements are listed in [Requirements](requirements).
 
 <a name="setup">
 ## Setup the Environment
@@ -21,25 +19,13 @@ Before starting, you must fulfill the following requirements:
 <a name="installation">
 #### Installation
 
-1. **Download the library**
+1. **Download the testsuite** 
 
-    Go to the folder where you want to have the library and use
-    `git clone http://gitlab.xceptance.de/ckeiner/xlt-nocoding.git`
-
-    1. **Open your IDE**
-    2. **Import "xlt-nocoding" as an existing project**:
-
-    Eclipse:
-     * Menu Bar --> File --> Import... --> Existing projects into Workspace
-     * Browse to the library and select "xlt-nocoding" --> Click Finish
-
-2. **Download the testsuite** 
-
-    Go to the folder where you want to have the test suite and use `git clone http://gitlab.xceptance.de/ckeiner/testsuite-nocoding.git`.
+    Go to the folder where you want to have the test suite and use `git clone git@github.com:Xceptance/testsuite-nocoding.git`.
     
-    Alternatively download the test-suite as .zip: [Click for Download](https://gitlab.xceptance.de/ckeiner/testsuite-nocoding/repository/archive.zip?ref=master)
+    Alternatively download the test-suite as .zip: [Click for Download](https://github.com/Xceptance/testsuite-nocoding/archive/master.zip)
 
-3. **Import "testsuite-nocoding" as an existing project**:
+2. **Import "testsuite-nocoding" as an existing project**:
 
     Eclipse:
       * Menu Bar -->  File --> Import... --> Existing projects into Workspace
@@ -58,7 +44,7 @@ We use the "posters" app server, which is shipped together with XLT.
 
 * **Check if the app server is running**:
  * Open a webbrowser
- * Open the URL: https://localhost:8443/posters/
+ * Open the URL: [https://localhost:8443/posters/](https://localhost:8443/posters/)
 
 The website should look like this:
 
