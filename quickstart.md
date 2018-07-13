@@ -2,7 +2,7 @@ This guide will help you to get the test suite up and running.
 
 * [Setup the Environment](#setup)
  * [Installation](#installation)
- * [Setup the Sever](#startappserver)
+ * [Setup the Server](#startappserver)
  * [Test the Setup](#testsetup)
 * [Write a Test Case](#testcase)
  * [Write the Test Definitions](#testdefinitions)
@@ -31,7 +31,7 @@ Before starting, you must fulfill the following requirements:
 
     Eclipse:
      * Menu Bar --> File --> Import... --> Existing projects into Workspace
-     * Browse to and select "xlt-nocoding" --> Click Finish
+     * Browse to the library and select "xlt-nocoding" --> Click Finish
 
 2. **Download the testsuite** 
 
@@ -43,20 +43,20 @@ Before starting, you must fulfill the following requirements:
 
     Eclipse:
       * Menu Bar -->  File --> Import... --> Existing projects into Workspace
-      * Browse to and select "testsuite-nocoding" --> Click Finish
+      * Browse to the test suite and select "testsuite-nocoding" --> Click Finish
 
 ***
 <a name="startappserver">
 #### Start The App Server
 
-Now we want to start our sample web-server, which runs the website.
-We use the "posters" app-server, which is shipped together with XLT.
+Now we want to start our sample web server, which runs the website.
+We use the "posters" app server, which is shipped together with XLT.
 
 * **Start The Server**
  * Navigate to: `\<XLT\>/samples/app-server/bin.`
- * Start the app server by using `./start.sh`  or `./start.cmd`, depending on your environment.
+ * Start the app server by using `./start.sh`  or `./start.cmd` depending on your environment.
 
-* **Check if the app-server is running**:
+* **Check if the app server is running**:
  * Open a webbrowser
  * Open the URL: https://localhost:8443/posters/
 
@@ -78,7 +78,7 @@ Now we want to make sure, that everything is correctly set up:
 
 * **Run the Class "TLLogin.java" as JUnit Test.**
 
-    Right Click onto the class TLLogin.java --> Run as --> JUnit Test
+    Right Click onto the class `TLLogin.java` --> Run as --> JUnit Test
 
 This starts a test run.
 
@@ -90,7 +90,7 @@ If everything is correctly set up, the green JUnit success-bar should appear.
 ***
 
 <a name="testcase">
-### Write Your Own TestCase
+### Write Your Own Test Case
 
 Now, that everything is correctly set up, we want to write a custom test case. 
 
@@ -114,28 +114,29 @@ This file will contain the test definition for our test case.
 We insert the following lines into the file:
 
 ```yaml
-
 - Action :
     Name : Hello Site
     Request :
         Url : https://localhost:8443/posters/
 ```
 
-You don't need to understand the syntax right now. However, the syntax is explained in the [YAML Section](YAML).
+This creates an [XLT Action](https://lab.xceptance.de/releases/xlt/latest/user-manual/04-framework.html#toc-action), which is named like the value mapped to the `Name` tag.
+This is primarily used to display the result as well as displaying it in an error message when something goes wrong.
+Each Action contains a HTTP request, which request the resource located at the value mapped to the `Url` tag under request.
+Therefore, an XLT Action with the Name `Hello Site` is created and a HTTP GET Request for the URL `https://localhost:8443/posters/` is sent.
+More details on the library's syntax can be found in the [YAML Section](YAML).
 
-The `Name` tag stands for the name of the request and is used to display the result as well as displaying in the error message when something goes wrong. The `Url` tag is simply the URL we want to request.
-
-Save the file.
+Now, save the file.
 
 ***
 **Note:**
 
-This is YAML. Therefore, take care to use whitespace characters!
+Since this is YAML, take care to use whitespace characters only and no tabs!
 [Click for further information](YAML#preparation).
 ***
 
 <a name="configuretestcase">
-#### Configure the Test Case
+#### Configure The Test Case
 Next we have to configure the test case.
 
 * **Create A Wrapper Class**
@@ -157,7 +158,7 @@ Next we have to configure the test case.
     }
     ```
 
-    HelloSuite.java extends AbstractNocodingTestCase.java, which is the base class for all test cases.
+    _HelloSuite.java_ extends _AbstractNocodingTestCase.java_, which is the base class for all test cases.
 
 * **Define A Test Case**
 
@@ -167,16 +168,16 @@ Next we have to configure the test case.
  * Browse to the section: "Test Case Mapping"
  * Insert the following line: 
    
-    ```
+    ```yaml
     com.xceptance.xlt.loadtests.HelloSuite.class = posters.tests.nocoding.HelloSuite
     ```
 
-    This creates a test case with the name "HelloSuite", which is referenced to the class HelloSuite.class.
+    This creates a test case with the name "HelloSuite", which is referenced to the class _HelloSuite.class_.
 
 * **Reference the file**
 
     Now we have to link the test case with the test definition file. For this, we add the following lines to the _testsuite-nocoding/config/project.properties_.
-    ```
+    ```yaml
     #########################################################################
     #
     # Test Case: HelloSuite
