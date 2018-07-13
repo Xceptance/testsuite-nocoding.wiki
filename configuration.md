@@ -9,19 +9,6 @@ Like every other Test-Suite for XLT, the configuration is done in the properties
 
 See [XLT Framework Configuration](https://lab.xceptance.de/releases/xlt/latest/user-manual/05-framework-config.html) if you are not familiar with that.
 
-
-***
-**Note**:
-
-The usual hierarchy of the properties file is not different, except that individual mapped properties, are hierarchical stronger than general properties.
-
-For example:
-
-If in 'default.properties' `TestCase.property = foo` is declared and in 'dev.properties': `property = bar` then the testsuite-nocoding resolves the property 'property' to 'foo'.
-If instead in 'dev.properties' `TestCase.property = bar` would be declared, then (during runtime) the value 'bar' would be assigned to 'property'.
-
-***
-
 The following explains what is done differently or additionally to the usual test suite configurations. The rest of the properties work in the usual way.
 
 <a name="basic">
