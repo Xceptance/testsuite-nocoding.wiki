@@ -1,7 +1,14 @@
-You only need Xceptance LoadTest and, of course, Java installed. XLT® is available free of charge for functional and small scale performance testing. If you want to debug or extend the test suite, Ant and Eclipse or any other IDE are helpful.
+If you wish to run the test suite as load test, you need Xceptance LoadTest (XLT) and, of course, Java installed. XLT® is available free of charge for functional, load and performance testing. If you want to debug or extend the test suite, Eclipse or any other IDE might be helpful. Every needed dependencies are added via Maven.
 
 * Xceptance LoadTest: http://www.xceptance-loadtest.com/
 * JDK 8
-* Apache Ant v1.7.0 or higher
-* Eclipse or any other Java IDE
-* testsuite-nocoding: https://github.com/Xceptance/testsuite-nocoding
+* Maven
+* (optional) Eclipse or any other Java IDE
+
+### Maven Dependencies
+
+The following dependencies are automatically added via Maven:
+* XLT: http://www.xceptance-loadtest.com/
+* xlt-nocoding
+
+Note, that you still need XLT installed to run the test suite as load test.
