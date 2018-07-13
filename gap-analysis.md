@@ -68,8 +68,6 @@ The following chart only lists the discrepancies between 1.0.0 and 2.0.0
 </tr>
 </table>
 
-Unfortunately, some of these reworks are very expensive. A faster execution is not guaranteed. Version 2.0.0 is sometimes slower than 1.0.0.
-
 On the other hand, in 2.0.0 the parsing is separated from the execution. Therefore, a better adaptability is achieved as the parser can be easily exchanged.
 The classes have been separated in more packages. In 1.0.0, most of the parsing and executing happened in the package `util.action.*`. Now, there are top level packages for parsing (`parser`), and executing (`scriptItem`). We believe, a better readability has also been achieved with this.
 On another note, the javadoc was rewritten. In general, the new comments should provide a better understanding of the inner workings, when reading the javadocs.
