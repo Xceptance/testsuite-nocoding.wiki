@@ -39,7 +39,7 @@ Now we want to start our sample web server, which runs the website.
 We use the "posters" app server, which is shipped together with XLT, which you can download [here](https://www.xceptance.com/en/xlt/download.html).
 
 * **Start The Server**
- * Navigate to: `\<XLT\>/samples/app-server/bin.`
+ * Navigate to: `<XLT>/samples/app-server/bin.`
  * Start the app server by using `./start.sh`  or `./start.cmd` depending on your environment.
 
 * **Check if the app server is running**:
