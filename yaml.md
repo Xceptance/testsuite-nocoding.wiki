@@ -709,9 +709,10 @@ This Action will result in the following request, which will be validated with t
 Default Headers and Cookies are stored in the `WebClient`.
 ***
 
-###### Default Cookie Handling
+##### Default Cookie Handling
 
-Further, default cookies need the domain attribute to be saved. Any default cookie that misses the domain attribute is ignored.
+Default cookies **must** be defined with the domain attribute to be saved.
+Any default cookie that misses the domain attribute is ignored.
 
 <a name="deleteDefault">
 ### Deleting Default Values
