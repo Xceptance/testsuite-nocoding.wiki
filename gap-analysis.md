@@ -41,7 +41,7 @@ In the following sections, we will recount the features of the library and the t
     * Other parsing formats, i.e. CSV-files
 
 ## Comparison
-The following chart only lists the discrepancies between 1.0.0 and 2.0.0
+The following table gives an overview of the key changes between 1.0.0 and 2.0.0
 
 <table>
 <tr>
