@@ -4,4 +4,4 @@ You only need Xceptance LoadTest and, of course, Java installed. XLT® is availa
 * JDK 8
 * Apache Ant v1.7.0 or higher
 * Eclipse or any other Java IDE
-* TestSuite-NoCoding: https://github.com/Xceptance/testsuite-nocoding
+* testsuite-nocoding: https://github.com/Xceptance/testsuite-nocoding
