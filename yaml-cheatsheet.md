@@ -92,8 +92,10 @@
 
 - Parameters :
     - p_1 : v_1
-    - p_2 : v_2    
+    - p_2 : v_2
 
+- Cookies :
+    - name_1 : value_1; domain=*.xceptance.com
 
 #Delete default values
 - Cookies : delete
