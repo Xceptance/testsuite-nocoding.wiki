@@ -36,7 +36,7 @@ All requirements are listed in [Requirements](requirements).
 #### Start The App Server
 
 Now we want to start our sample web server, which runs the website.
-We use the "posters" app server, which is shipped together with XLT, so you might wish to download it.
+We use the "posters" app server, which is shipped together with XLT, which you can download [here](https://www.xceptance.com/en/xlt/download.html).
 
 * **Start The Server**
  * Navigate to: `\<XLT\>/samples/app-server/bin.`
