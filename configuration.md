@@ -68,19 +68,11 @@ Possible values:
 
 Since test cases may require different settings, it is possible to declare individual properties for each test case.
 
-* At first a test case name must be declared and mapped onto the class, which should be executed in order to run the test case.
-
-`com.xceptance.xlt.loadtests.<TestCase>.class = <pathToTestCase>.<TestCaseName>`
-
-* Now it is possible to declare test case specific properties through : 
-`<TestCaseName>.property = value`
+* Test case specific properties are declared as `<TestCaseName>.property = value`, where `<TestCaseName>` is the simple name of the test class.
 
 Example:
 
 ```
-# Class 
-com.xceptance.xlt.loadtests.TestCase.class = com.xceptance.xlt.common.tests.TestCaseName
-
 # File  
 TestCaseName.com.xceptance.xlt.nocoding.filename = testcasefile.yml
 
