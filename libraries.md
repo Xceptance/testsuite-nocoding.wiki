@@ -1,6 +1,6 @@
-### Xlt 
+### Xceptance LoadTest (XLT)
 
-* https://lab.xceptance.de/releases/xlt/latest/apidoc/
+* https://www.xceptance.com/en/xlt/
 * License : https://lab.xceptance.de/releases/xlt/latest/license.html
 
 ### Beanshell
