@@ -1,4 +1,4 @@
-This pages lists some sample code without detailed information to demonstrate the basic functionalities of the test suite. 
+This section lists some sample code without detailed information to demonstrate the basic functionalities of the test suite. 
 
 **Examples in YAML-Style:**
  * [Simple YAML Example](#yaml_simple_example)
