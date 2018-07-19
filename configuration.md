@@ -1,18 +1,15 @@
-This site introduces the basic configuration properties for the testsuite-nocoding. In the first part, the xlt-nocoding specific properties are explained.
+This section introduces the basic configuration of the testsuite-nocoding. In the first part, the xlt-nocoding specific properties are explained.
 In the second part, the test case mapping is introduced, where individual properties can be mapped onto individual test cases:
 
-* [Basics](#basic)
-* [Mapping](#mapping)
-
+* [Configure default settings](#default)
+* [Configure test specific settings](#specific)
 
 Like every other Test-Suite for XLT, the configuration is done in the properties files, which are usually located in `<testsuite-folder>/config`.
 
 See [XLT Framework Configuration](https://lab.xceptance.de/releases/xlt/latest/user-manual/05-framework-config.html) if you are not familiar with that.
 
-The following explains what is done differently or additionally to the usual test suite configurations. The rest of the properties work in the usual way.
-
-<a name="basic">
-## Basic Configuration
+<a name="default">
+## Configure default settings
 
 In addition to the XLT properties, testsuite-nocoding expects some extra properties:
 
@@ -66,8 +63,8 @@ Possible values:
 * Uses as much threads as specified by the property when executing static requests.
 * Default: `com.xceptance.xlt.staticContent.downloadThreads = 4`
 
-<a name="mapping">
-## Mapping
+<a name="specific">
+## Configure test specific settings
 
 Since test cases may require different settings, it is possible to declare individual properties for each test case.
 
