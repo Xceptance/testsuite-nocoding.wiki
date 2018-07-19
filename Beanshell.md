@@ -13,13 +13,13 @@ Here is a list of all available commands:
 * `${RANDOM.Number(int, int)}`: Returns a number between the first and second argument (inclusive)
 * `${RANDOM.String(int)}`: Returns a string with the length of the provided argument. Characters are chosen from the Latin alphabetic characters (a-z, A-Z).
 * `${RANDOM.String(String, int}`: Returns a string with the length of the provided argument. Characters are chosen from the String argument.
-* `${RANDOM.DigitString(int)}`: Returns a string of numeric digits (0-9) with the length of the provided argument.
-* `${RANDOM.Email()}`: Returns a string, that specifies an email. The local-part consists of 5 random alphabetic character. The domain also consists of 5 random alphabetic characters and ends with ".com" at the end.
-* `${RANDOM.Email(int)}`: Like _${RANDOM.Email()}_, but the number of characters for the local-part and domain is the same as the provided argument.
-* `${RANDOM.Email(int, int)}`: Like _${RANDOM.Email()}_, but the number of characters for the local-part is the same as the first argument, and the number of characters for the domain is the same as the last argument.
+* `${RANDOM.DigitString(int)}`: Returns a string of numeric characters (0-9) with the length of the provided argument.
+* `${RANDOM.Email()}`: Returns a string, that specifies an email. The local-part consists of 5 random alphabetic characters. The domain also consists of 5 random alphabetic characters and ends with ".com" at the end.
+* `${RANDOM.Email(int)}`: Like _${RANDOM.Email()}_, but the number of random alphabetic characters for the local-part and domain is the same as the provided argument.
+* `${RANDOM.Email(int, int)}`: Like _${RANDOM.Email()}_, but the number of random alphabetic characters for the local-part is the same as the first argument, and the number of random alphabetic characters for the domain is the same as the last argument.
 * `${DATA.}`: For methods starting with _DATA_, take a look at the [GeneralDataProvider](https://lab.xceptance.de/releases/xlt/latest/apidoc/com/xceptance/xlt/api/data/GeneralDataProvider.html). All methods are useable by simply writing `${DATA.<methodName>}` and exchanging _<methodName>_ with the name of the method you want to use. Don't forget the parameters!
 * `${DATE.}`: Methods starting with _DATE_ rely on [java.util.Date](https://docs.oracle.com/javase/8/docs/api/java/util/Date.html). Therefore, take a look at the class to see all available methods.
-* Other static commands, that are defined in some library, can also be used as long as the full path to the class (including the package) is specified. Therefore, to access `Random.nextInt()` of the `java.util` package, you would use the expression `${java.util.Random.nextInt()}`.
+* Other static commands, that are defined in some library, can also be used as long as the full qualified name of the class is specified. Therefore, to access `Random.nextInt()` of the `java.util` package, you would have to use the expression `${java.util.Random.nextInt()}`.
 
 <a name="ownCommands">
 #### Defining your own commands
