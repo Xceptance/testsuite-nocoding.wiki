@@ -7,8 +7,8 @@ If you wish to run the test suite as load test, you need Xceptance LoadTest (XLT
 
 ### Maven Dependencies
 
-The following dependencies are automatically added via Maven:
-* [Xceptance LoadTest](http://www.xceptance-loadtest.com/)
+The following dependencies are automatically retrieved by Maven:
+* [Xceptance LoadTest](http://www.xceptance-loadtest.com/) (JAR only!)
 * xlt-nocoding
 
 Note, that you still need XLT installed to run the test suite as load test.
