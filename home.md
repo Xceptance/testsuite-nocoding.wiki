@@ -31,8 +31,8 @@ See the wiki for a basic introduction in using and customizing the testsuite-noc
 
 ### Overview 
 
-The test case are defined in separate files and consist of descriptions of the desired requests as well as information for validating the responses. 
-So far two file formats are supported. There exists a YAML- as well as a CSV-parser for the test suite, but it is easy to add a parser for another file format. See the [YAML](YAML) and [CSV](CSV) sections to learn how to build test cases.
+Each test case is defined in its own file which describes the desired requests as well as information for validating the responses. 
+So far, two file formats are supported: YAML and CSV. Each file format is handled by a separate parser. Hence, if you would like to have support for another file format, simply implement a proper parser. See the [YAML](YAML) and [CSV](CSV) sections to learn how to build test cases.
 
 #### How does it work?
 
@@ -60,7 +60,7 @@ As the chart depicts, test cases are defined in files. Therefore, for each test 
 This means, that requests themselves must be created dynamically during running time, since they may need information of the previous response.
 
 #### Configuration
-Test cases are configurable within several property files. See [Configuration](Configuration) on how to configure a test case.
+Test cases are configured by several properties files. See [Configuration](Configuration) on how to configure a test case.
 Test cases must either be in the provided file path, or in the classpath.
 Additionally, you can configure the handling of JavaScript and static content among others.
 
