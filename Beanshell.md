@@ -10,7 +10,7 @@ Here is a list of all available commands:
 
 * `${NOW.toString()}`: Returns the current time in milliseconds
 * `${RANDOM.Number(int)}`: Returns a number between 0 and the provided argument (inclusive)
-* `${RANDOM.Number(int, int)}`: Returns a number between the first and second int (inclusive)
+* `${RANDOM.Number(int, int)}`: Returns a number between the first and second argument (inclusive)
 * `${RANDOM.String(int)}`: Returns a string with the length of the provided argument. Characters are chosen from the Latin alphabetic characters (a-z, A-Z).
 * `${RANDOM.String(String, int}`: Returns a string with the length of the provided argument. Characters are chosen from the String argument.
 * `${RANDOM.DigitString(int)}`: Returns a string of numeric digits (0-9) with the length of the provided argument.
