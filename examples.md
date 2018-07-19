@@ -2,8 +2,8 @@ This section lists some sample code without detailed information to demonstrate 
 
 **Examples in YAML-Style:**
  * [Simple YAML Example](#yaml_simple_example)
- * [More Complex Example](#yaml_advanced)
- * [Validations](#yaml_validations)
+ * [Change Default Values](#yaml_advanced)
+ * [Response Validation](#yaml_validations)
  * [Subrequests](#yaml_subrequests)
 
 **Examples in CSV-Style:**
@@ -45,8 +45,8 @@ Based on this definition, the following HTTP request is constructed and fired:
 </tr>
 </table>
 
-You can see, that the test suite automatically adds some default headers to the specified request, which accelerates the creation of requests. The default method is GET since it wasn't defined otherwise.
-For the response, the test suite expects a HTTP response with Status Code 200, which is also defaulted.
+As you can see, some request headers are added to the specified request automatically. The default method is GET since it wasn't defined otherwise.
+For the response, the test suite expects a HTTP response with status code 200, which is also defaulted.
 The `${host}` tag is a variable, which is predefined in the properties and resolved internally.
 
 <a name="yaml_advanced">
@@ -132,7 +132,7 @@ Here we overwrote some of the default header fields and also added another heade
 The parameters are encoded automatically. The expected response status code is 303.
 
 <a name="yaml_validations">
-### Validating Responses 
+### Response Validation 
 
 This example demonstrates the validation options:
 
@@ -174,7 +174,7 @@ Every validation has a 'name', an 'extraction method' to grab elements and a 'va
 ```
 The validation with the name "<i>Validate Navigation Item Name</i>" extracts the HTML element which can be identified with the XPath expression ``//*[@id='topCategory0']/h4/a`` and checks, whether its content equals the text "<i>World of Nature</i>".
 
-See the [Validation](YAML#responses) section for a detailed explanation of the single extraction and validation methods.
+See the [Validation](YAML#responses) section for a detailed explanation of the various extraction and validation methods.
 
 <a name="yaml_subrequests">
 ## Subrequests
@@ -220,7 +220,7 @@ A 'general request' can also be a XHR request. The response is not parsed into t
 <a name="csv_simple">
 ## Simple CSV Example
 
-With the following test case a lot of request are fired with nearly a minimal description. Only the HTTP Status Code is validated.
+With the following test case a lot of request are fired with nearly a minimal description. Only the HTTP status code is validated.
 
 ```ruby
 Name,URL,ResponseCode
@@ -236,8 +236,8 @@ ProductDetailView,"${host}/posters/productDetail/Selfmade%20Mac%20and%20Cheese?p
 ## Complex CSV Example
 
 The following test case is more complex.
-It is really compact and fast to write down. Unfortunately, it is also much harder to read than YAML. 
-The scenario depicts a user, which visits an online-shop, browses for a product and finally buys it.
+It is really compact and fast to write down. Unfortunately, it is also much harder to read than YAML.
+The scenario despicts a user who visits an online shop, browses for a product and finally orders it.
 
 ```ruby
 # Just load the homepage
