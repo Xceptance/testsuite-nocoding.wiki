@@ -1,9 +1,7 @@
 [Beanshell](http://www.beanshell.org/) commands can be used via [variables](yaml#variables). Most of this section does not rely on programming knowledge. However, if you wish to extend the list of commands, some programming knowledge may be helpful.
 
 * [Available commands](#available)
-* [Using more commands](#moreCommands)
-  * [Static commands](#staticCommands)
-  * [Non-static commands](#nonStaticCommands)
+* [Defining your own commands](#ownCommands)
 
 <a name="available">
 #### Available commands
@@ -11,32 +9,20 @@
 Here is a list of all available commands:
 
 * `${NOW.toString()}`: Returns the current time in milliseconds
-* `${RANDOM.Number(int)}`: Returns a number between 0 and the provided argument
-* `${RANDOM.Number(int, int)}`: Returns a number between the first and second int
-* `${RANDOM.String(int)}`: Returns a string with the length of the provided argument. Characters are chosen from the Latin alphabet (a-z, A-Z).
+* `${RANDOM.Number(int)}`: Returns a number between 0 and the provided argument (inclusive)
+* `${RANDOM.Number(int, int)}`: Returns a number between the first and second int (inclusive)
+* `${RANDOM.String(int)}`: Returns a string with the length of the provided argument. Characters are chosen from the Latin alphabetic characters (a-z, A-Z).
 * `${RANDOM.String(String, int}`: Returns a string with the length of the provided argument. Characters are chosen from the String argument.
-* `${RANDOM.DigitString(int)}`: Returns a string of digits with the length of the provided argument.
-* `${RANDOM.Email()}`: Returns a string, that specifies an email. The local-part is 5 characters long. The domain is also 5 characters long and has a ".com" at the end
+* `${RANDOM.DigitString(int)}`: Returns a string of numeric digits (0-9) with the length of the provided argument.
+* `${RANDOM.Email()}`: Returns a string, that specifies an email. The local-part consists of 5 random alphabetic character. The domain also consists of 5 random alphabetic characters and ends with ".com" at the end.
 * `${RANDOM.Email(int)}`: Like _${RANDOM.Email()}_, but the number of characters for the local-part and domain is the same as the provided argument.
 * `${RANDOM.Email(int, int)}`: Like _${RANDOM.Email()}_, but the number of characters for the local-part is the same as the first argument, and the number of characters for the domain is the same as the last argument.
 * `${DATA.}`: For methods starting with _DATA_, take a look at the [GeneralDataProvider](https://lab.xceptance.de/releases/xlt/latest/apidoc/com/xceptance/xlt/api/data/GeneralDataProvider.html). All methods are useable by simply writing `${DATA.<methodName>}` and exchanging _<methodName>_ with the name of the method you want to use. Don't forget the parameters!
 * `${DATE.}`: Methods starting with _DATE_ rely on [java.util.Date](https://docs.oracle.com/javase/8/docs/api/java/util/Date.html). Therefore, take a look at the class to see all available methods.
+* Other static commands, that are defined in some library, can also be used as long as the full path to the class (including the package) is specified. Therefore, to access `Random.nextInt()` of the `java.util` package, you would use the expression `${java.util.Random.nextInt()}`.
 
-<a name="moreCommands">
-### Using more commands
-
-<a name="staticCommands">
-#### Static commands
-
-Static methods can easily be used. However, you need to specify the full path to the class (including packages). Therefore, assume you want to use `Random.nextInt()`, you have to specify it like this:
-```
-java.util.Random.nextInt()
-```
-since the Random.class is in the package `java.util`.
-
-
-<a name="nonStaticCommands">
-#### Non-static commands
+<a name="ownCommands">
+#### Defining your own commands
 
 To add new commands, you need a class, that adds the functionality as static method, and register it with Beanshell Interpreter. 
 
