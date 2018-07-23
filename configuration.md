@@ -43,7 +43,7 @@ Before the configured directory is checked, the file is looked for in _classpath
 * The mode sets the running mode under which the test suite executes the requests.
 Possible values:
  * **dom** : The responses are parsed into the DOM. This takes more time.
- * **light** : No DOM exists and therefore this mode enables a fast execution of the test cases.
+ * **light** : No DOM exists and therefore this mode enables a fast execution of the test cases. However, if an XPath extraction is used, a temporary DOM is created.
 * Default: `com.xceptance.xlt.nocoding.mode = light`
 
 #### Redirections
