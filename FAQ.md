@@ -1,1 +1,3 @@
-What about the Dromedary :dromedary_camel: ?
+# FAQ
+
+No frequent questions yet.
