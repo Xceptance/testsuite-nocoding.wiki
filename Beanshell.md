@@ -4,7 +4,8 @@
 * [Defining your own commands](#ownCommands)
 
 <a name="available">
-#### Available commands
+
+### Available commands
 
 Here is a list of all available commands:
 
@@ -22,7 +23,8 @@ Here is a list of all available commands:
 * Other static commands, that are defined in some library, can also be used as long as the full qualified name of the class is specified. Therefore, to access `Random.nextInt()` of the `java.util` package, you would have to use the expression `${java.util.Random.nextInt()}`.
 
 <a name="ownCommands">
-#### Defining your own commands
+
+### Defining your own commands
 
 To add new commands, you need a class, that adds the functionality as static method, and register it with Beanshell Interpreter. 
 
