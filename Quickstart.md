@@ -11,12 +11,14 @@ This guide will help you to get the test suite up and running in Eclipse.
 
 ##### Requirements
 
-All requirements are listed in [Requirements](requirements).
+All requirements are listed in [Requirements](../Requirements).
 
 <a name="setup">
+
 ## Setup the Environment
 
 <a name="installation">
+
 #### Installation
 
 1. **Download the testsuite** 
@@ -33,6 +35,7 @@ All requirements are listed in [Requirements](requirements).
 
 ***
 <a name="startappserver">
+
 #### Start The App Server
 
 Now we want to start our sample web server, which runs the website.
@@ -53,6 +56,7 @@ The website should look like this:
 ***
 
 <a name="testsetup">
+
 #### Test the Setup
 
 Now we want to make sure, that everything is correctly set up:
@@ -76,6 +80,7 @@ If everything is correctly set up, the green JUnit success-bar should appear.
 ***
 
 <a name="testcase">
+
 ### Write Your Own Test Case
 
 Now, that everything is correctly set up, we want to write a custom test case. 
@@ -89,6 +94,7 @@ We proceed in the following steps:
 3. Run the test case
 
 <a name="testdefinitions">
+
 #### Define the Test Case
 
 We have two choices on where to define the test case. You can either use _testsuite-nocoding/config/data_ or the _classpath_. For now, let's stick to _testsuite-nocoding/config/data_.
@@ -110,7 +116,7 @@ This creates an [XLT Action](https://lab.xceptance.de/releases/xlt/latest/user-m
 This is primarily used to display the result as well as displaying it in an error message when something goes wrong.
 Each Action contains a HTTP request, which request the resource located at the value mapped to the `Url` tag under request.
 Therefore, an XLT Action with the Name `Hello Site` is created and a HTTP GET Request for the URL `https://localhost:8443/posters/` is sent.
-More details on the library's syntax can be found in the [YAML Section](YAML).
+More details on the library's syntax can be found in the [YAML Section](../YAML).
 
 Now, save the file.
 
@@ -118,10 +124,11 @@ Now, save the file.
 **Note:**
 
 Since this is YAML, take care to use whitespace characters only and no tabs!
-[Click for further information](YAML#preparation).
+Further information can be found [here](../YAML#preparation).
 ***
 
 <a name="configuretestcase">
+
 #### Configure The Test Case
 Next we have to configure the test case.
 
@@ -178,6 +185,7 @@ Next we have to configure the test case.
     Now you can close the _project.properties_.
 
 <a name="runtestcase">
+
 #### Run the Test Case
 
 Run the Class _HelloSuite.java_ as JUnit Test.
