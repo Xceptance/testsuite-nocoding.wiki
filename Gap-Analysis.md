@@ -1,7 +1,7 @@
 # Gap Analysis
 
-With version 2.0.1 of the library come many changes. For the most part, it is only the backend that has changed. The syntax stayed the same.
-The goal of 2.0.1 was to provide more transparency and easier adaptability.
+With version 2.0.0 of the library come many changes. For the most part, it is only the backend that has changed. The syntax stayed the same.
+The goal of 2.0.0 was to provide more transparency and easier adaptability.
 
 In the following sections, we will recount the features of the library and the test suite. After that, we will describe the requirements for the new version. Finally, we will compare the new version with the old one.
 
@@ -41,7 +41,7 @@ In the following sections, we will recount the features of the library and the t
     * Other parsing formats, i.e. CSV-files
 
 ## Comparison
-The following table gives an overview of the key changes between 1.0.0 and 2.0.1
+The following table gives an overview of the key changes between 1.0.0 and 2.0.0
 
 <table>
 <tr>
@@ -68,6 +68,6 @@ The following table gives an overview of the key changes between 1.0.0 and 2.0.1
 </tr>
 </table>
 
-On the other hand, in 2.0.1 the parsing is separated from the execution. Therefore, a better adaptability is achieved as the parser can be easily exchanged.
+On the other hand, in 2.0.0 the parsing is separated from the execution. Therefore, a better adaptability is achieved as the parser can be easily exchanged.
 The classes have been separated in more packages. In 1.0.0, most of the parsing and executing happened in the package `util.action.*`. Now, there are top level packages for parsing (`parser`), and executing (`scriptItem`). We believe, a better readability has also been achieved with this.
 On another note, the javadoc was rewritten. In general, the new comments should provide a better understanding of the inner workings, when reading the javadocs.
