@@ -4,29 +4,30 @@ YAML (YAML Ain't Markup Language) is a markup language with focus on readability
 
 Testsuite-nocoding offers a way to define requests as well as validations in YAML style.
 
-There is also a [Cheatsheet](yaml-cheatsheet) for the YAML Syntax.
+There is also a [Cheatsheet](../YAML-Cheatsheet) for the YAML Syntax.
 
 Outline:
 * [Preparation](#preparation)
 * [Actions](#actions)
 * [Requests](#request)
 * [Responses](#responses)
- * [Extraction Methods](#extractionmethods)
- * [Validation Methods](#validationmethods)
+    * [Extraction Methods](#extractionmethods)
+    * [Validation Methods](#validationmethods)
 * [Subrequests](#subrequests)
- * [Static requests](#staticrequests)
- * [XmlHttpRequests](#xhr)
+    * [Static requests](#staticrequests)
+    * [XmlHttpRequests](#xhr)
 * [Variables & Methods](#variablesandmethods)
- * [Accessing Variables](#accessVariables)
- * [Variables](#variables)
- * [Methods](#methods)
+    * [Accessing Variables](#accessVariables)
+    * [Variables](#variables)
+    * [Methods](#methods)
 * [Default Values](#default)
- * [Define Default Values](#defineDefault)
- * [Deleting Default Values](#deleteDefault)
+    * [Define Default Values](#defineDefault)
+    * [Deleting Default Values](#deleteDefault)
 
 ***
 
 <a name="preparation">
+
 ## Preparation
 
 
@@ -43,6 +44,7 @@ To avoid hidden tab characters or whitespaces, you could configure your editor. 
  * Click check box "Show whitespace characters".
 
 <a name="actions">
+
 ## Actions
 
 In the library YAML-Style the information for a request, its validation as well as its subrequests are organized within an `Action`:
@@ -89,6 +91,7 @@ All Actions in one file make up a single test case.
 There are more top level elements, like [Store](#variables), which if between two Actions, gets executed between these two Actions
 
 <a name="request">
+
 ## Requests 
 
 The simplest request, you can create, is this: 
@@ -208,6 +211,7 @@ Note, that the cookies are set at the `WebClient`. Thus, they are sent with ever
 </table>
 
 <a name="responses">
+
 ## Responses
 
 The xlt-nocoding library, offers various possibilities to validate responses. It is possible to:
@@ -262,7 +266,7 @@ A single validation needs several information:
 * **extraction value**: the specification of the extraction method.
 * **validation method**: the way you want to validate the selected information.
 * **validation value**: the specification of the validation method.
-* **Count** : A special, **optional** keyword for a [Regex](yaml#regex) Extraction.
+* **Count** : A special, **optional** keyword for a [Regex](#regex) Extraction.
 
 Example:
 ```yaml
@@ -276,6 +280,7 @@ The name of the validation is "_Count Subcategory Items_". The test suite first 
 In the following, the different extraction methods and validation methods are explained:
 
 <a name="extractionmethods">
+
 #### Extraction Methods
 (formerly known as Selection Modes)
 
@@ -329,6 +334,7 @@ If `Group` is defined, this validation only extracts the matching group of the r
 **Note**: Use JAVA regular expression syntax.
 
 <a name="validationmethods">
+
 #### Validation Methods
 (formerly Validation Modes)
 
@@ -382,6 +388,7 @@ With `Matches`, it is also convenient to check whether several keywords are insi
 **Note**: Use JAVA regular expression syntax.
 
 <a name="subrequests">
+
 ## Subrequests
 
 There are two kinds of subrequests, that are supported by the xlt-nocoding library:
@@ -424,6 +431,7 @@ Example:
 Under the `Subrequests` tag, xlt-nocoding expects at least one subrequest. 
 
 <a name="staticrequests">
+
 #### Static Subrequests
 
 Static subrequests are easy to declare, since they are simply declared as a list of URLs:
@@ -435,7 +443,7 @@ Subrequests :
         - ${host}/posters/assets/img/products/Food/Sweets/Sweets_1.jpg
 ```
 Internally, these subrequests are executed parallel (but can be configured to load sequentially).
-See [Configuration](Configuration) on how to configure the handling of static content.
+See [Configuration](../Configuration) on how to configure the handling of static content.
 
 Notes:
 * Watch out, that you do **not** load static content twice. If a site already has static content and it is already configured in the properties, you don't need to load them again with the Static block.
@@ -443,6 +451,7 @@ Notes:
 * For now, it is not possible to validate a static subrequest.
 
 <a name="xhr">
+
 #### XMLHttpRequest
 
 The syntax to create a XHR is the same as for the usual requests and a XHR can also have further subrequests.
@@ -471,14 +480,16 @@ Header | value
 X-Requested-With | XMLHttpRequest
 Referer | Referer URL
 
-XHRs are validated in [the same way as main requests](yaml#responses).
+XHRs are validated in [the same way as main requests](#responses).
 
 <a name="variablesandmethods">
+
 ## Variables & Methods
 
 xlt-nocoding allows you to define variables and also to execute predefined functions. The latter relies on [Beanshell](http://www.beanshell.org/).
 
 <a name="accessVariables">
+
 ### Accessing Variables
 
 Once declared and assigned, a variable can be accessed with:
@@ -496,6 +507,7 @@ This construct will be replaced with the return value of the function.
 
 
 <a name="variables">
+
 ### Variables
 
 Depending on where and how variables are declared, you can use them for every test in the project or after the declaration in the file.
@@ -506,7 +518,7 @@ For declaring variables, there are three possibilities:
 * Declare them in the YAML file and assign a constant value during the test run.
 * Declare them in the YAML file and assign a value extracted from the HTTP response during the test run.
 
-To declare variables in the properties, see [Configuration](Configuration).
+To declare variables in the properties, see [Configuration](../Configuration).
 
 To declare constant variables in the YAML file, you can use the top-level keyword `Store`:
 
@@ -562,7 +574,7 @@ More generally, response-level store items are defined like this:
     extraction method : extraction value
 ```
 
-Like validations, [the same extraction methods](yaml#extractionmethods) are available here.
+Like validations, [the same extraction methods](#extractionmethods) are available here.
 
 Notes:
 * A variable is valid for all the code that follows its declaration.
@@ -571,9 +583,10 @@ Notes:
 * Variables, whose _extraction value_ references another variable, are resolved before they are stored.
 
 <a name="methods">
+
 ### Methods
 
-It is possible to run predefined methods directly from the YAML file. The class of the method must be known to the Beanshell Interpreter and it must also be static. See the [Beanshell](Beanshell) page on how to add or modify methods.
+It is possible to run predefined methods directly from the YAML file. The class of the method must be known to the Beanshell Interpreter and it must also be static. See the [Beanshell](../Beanshell) page on how to add or modify methods.
 
 ```yaml
 ${ClassName.methodName()}
@@ -588,14 +601,16 @@ ${RANDOM.String(x)} # a random string with length x. Contains [A-Za-z].
 ${RANDOM.String(x, s)} # a random string with length x. Contains characters from s.   
 ```
 
-See the [Beanshell](Beanshell) page for a collection of usable methods.
+See the [Beanshell](../Beanshell) page for a collection of usable methods.
 
 <a name="default">
+
 ## Default Values
 
 xlt-nocoding works with default values to accelerate the process of creating test cases. However, these default values can be changed for every test case. It is also possible to add default values, which didn't exist before (as long as they can have a default value).
 
 <a name="defineDefault">
+
 ### Define Default Values
 The following list shows which values can have a default value and how it works:
 
@@ -712,6 +727,7 @@ Default cookies **must** be defined with the domain attribute to be saved.
 Any default cookie that misses the domain attribute is ignored.
 
 <a name="deleteDefault">
+
 ### Deleting Default Values
 
 Naturally, it is also possible to delete all the (re)defined default values. In this case, xlt-nocoding will default back to the internal default values, wherever possible. For deleting a default value, "_delete_"  is used.
