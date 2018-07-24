@@ -9,6 +9,7 @@ Like every other Test-Suite for XLT, the configuration is done in the properties
 See [XLT Framework Configuration](https://lab.xceptance.de/releases/xlt/latest/user-manual/05-framework-config.html) if you are not familiar with that.
 
 <a name="default">
+
 ## Configure default settings
 
 In addition to the XLT properties, testsuite-nocoding expects some extra properties:
@@ -64,6 +65,7 @@ Possible values:
 * Default: `com.xceptance.xlt.staticContent.downloadThreads = 4`
 
 <a name="specific">
+
 ## Configure test specific settings
 
 Since test cases may require different settings, it is possible to declare individual properties for each test case.
