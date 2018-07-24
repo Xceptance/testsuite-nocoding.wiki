@@ -11,6 +11,7 @@ This section lists some sample code without detailed information to demonstrate 
  * [Complex CSV Example](#csv_complex)
 
 <a name="yaml_simple_example">
+
 ## Simple YAML Example
 A simple test case defined with the library's YAML syntax looks like this:
 
@@ -50,6 +51,7 @@ For the response, the test suite expects a HTTP response with status code 200, w
 The `${host}` tag is a variable, which is predefined in the properties and resolved internally.
 
 <a name="yaml_advanced">
+
 ## Change Default Values
 
 Here, we want to adjust and overwrite some of the predefined values:
@@ -132,6 +134,7 @@ Here we overwrote some of the default header fields and also added another heade
 The parameters are encoded automatically. The expected response status code is 303.
 
 <a name="yaml_validations">
+
 ### Response Validation 
 
 This example demonstrates the validation options:
@@ -174,11 +177,12 @@ Every validation has a 'name', an 'extraction method' to grab elements and a 'va
 ```
 The validation with the name "<i>Validate Navigation Item Name</i>" extracts the HTML element which can be identified with the XPath expression ``//*[@id='topCategory0']/h4/a`` and checks, whether its content equals the text "<i>World of Nature</i>".
 
-See the [Validation](YAML#responses) section for a detailed explanation of the various extraction and validation methods.
+See the [Validation](../YAML#responses) section for a detailed explanation of the various extraction and validation methods.
 
 <a name="yaml_subrequests">
+
 ## Subrequests
-The test suite makes a distinction between 'general requests', like the one above, 'XMLHttpRequest' and 'static requests'  (see [Requests](YAML#request)).
+The test suite makes a distinction between 'general requests', like the one above, 'XMLHttpRequest' and 'static requests'  (see [Requests](../YAML#request)).
 
 Therefore, if you want to load some additional static content, or send a XMLHttpRequest, which all refer to another request, the test suite offers a way to define such subrequests.
 
@@ -218,6 +222,7 @@ A 'general request' can also be a XHR request. The response is not parsed into t
 ***
 
 <a name="csv_simple">
+
 ## Simple CSV Example
 
 With the following test case a lot of request are fired with nearly a minimal description. Only the HTTP status code is validated.
@@ -233,6 +238,7 @@ ProductDetailView,"${host}/posters/productDetail/Selfmade%20Mac%20and%20Cheese?p
 ```
 
 <a name="csv_complex">
+
 ## Complex CSV Example
 
 The following test case is more complex.
