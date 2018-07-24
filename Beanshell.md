@@ -1,4 +1,4 @@
-[Beanshell](http://www.beanshell.org/) commands can be used via [variables](yaml#variables). Most of this section does not rely on programming knowledge. However, if you wish to extend the list of commands, some programming knowledge may be helpful.
+[Beanshell](http://www.beanshell.org/) commands can be used via [variables](../YAML#variables). Most of this section does not rely on programming knowledge. However, if you wish to extend the list of commands, some programming knowledge may be helpful.
 
 * [Available commands](#available)
 * [Defining your own commands](#ownCommands)
