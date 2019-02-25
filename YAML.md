@@ -580,7 +580,13 @@ Notes:
 * A variable is valid for all the code that follows its declaration.
 * Variables in the properties can be used for every test case, that uses the property file.
 * Variables can be overwritten.
-* Variables, whose _extraction value_ references another variable, are resolved before they are stored.
+* If the value of a variable contains other variables, they are resolved before the variable is stored. For example, in the following snippet the variable `url` is resolved to `https://localhost:8443/posters/`
+```yaml
+- Store :
+    - var1 : posters/
+    - url : https://localhost:8443/${var1}
+```
+
 
 <a name="methods">
 
@@ -747,5 +753,5 @@ Naturally, it is also possible to delete all the (re)defined default values. In 
 
 **Note**:
  * Default Values are used as soon as they are declared.
- * Default Values that are [variables](#variables) are resolved before they are stored. However, with the exception of headers and cookies, every default value gets resolved once more when it is needed.
+ * If the value of the definition of a Default Value contains a variable, it is resolved before the Default Value is stored.
  * Default Values are shared between XMLHttpRequests and Actions, for example, the default _Name_ and _Url_.
