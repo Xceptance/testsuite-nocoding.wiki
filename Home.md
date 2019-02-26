@@ -32,7 +32,7 @@ See the wiki for a basic introduction in using and customizing the testsuite-noc
 
 Each test case is defined in its own file which describes the desired requests as well as information for validating the responses. 
 So far, two file formats are supported: YAML and CSV. Each file format is handled by a separate parser. Hence, support for additional file formats can simply be added by implementing a proper parser.
-To learn how to build your own test cases, see the [YAML](../YAML) and [CSV](../CSV) sections.
+To learn how to build your own test cases, see the [YAML](https://github.com/Xceptance/testsuite-nocoding/wiki/YAML) and [CSV](https://github.com/Xceptance/testsuite-nocoding/wiki/CSV) sections.
 
 #### How does it work?
 
@@ -60,7 +60,7 @@ As the chart depicts, test cases are defined in files. Therefore, for each test 
 Consequently, requests will be created dynamically during runtime, since they may need information of the previous response.
 
 #### Configuration
-Test cases are configured by several properties files. See [Configuration](../Configuration) on how to configure a test case.
+Test cases are configured by several properties files. See [Configuration](https://github.com/Xceptance/testsuite-nocoding/wiki/Configuration) on how to configure a test case.
 Test cases must either be located in the configured directory or next to the class.
 Additionally, you can configure the handling of JavaScript and static content among others.
 
@@ -73,9 +73,9 @@ Simply create a wrapper class for each of the test cases. This also makes them m
 
 #### Getting Started
 
-Read the [Quickstart](../Quickstart) Guide to learn how to make your test suite run.
-After that, you can take a look in the example folder or read the [Examples](../Examples).
-It might also be helpful to read the [FAQ](../FAQ) to get quick answers to common questions.
+Read the [Quickstart](https://github.com/Xceptance/testsuite-nocoding/wiki/Quickstart) Guide to learn how to make your test suite run.
+After that, you can take a look in the example folder or read the [Examples](https://github.com/Xceptance/testsuite-nocoding/wiki/Examples).
+It might also be helpful to read the [FAQ](https://github.com/Xceptance/testsuite-nocoding/wiki/FAQ) to get quick answers to common questions.
 
 
 ***
