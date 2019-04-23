@@ -45,6 +45,10 @@ Before the configured directory is checked, the file is looked for in _classpath
 Possible values:
  * **dom** : The responses are parsed into the DOM. This takes more time.
  * **light** : No DOM exists and therefore this mode enables a fast execution of the test cases. However, if an XPath extraction is used, a temporary DOM is created.
+ * **request** : Only plain HTTP requests are sent and HTTP responses received, which makes this the fastest mode. Yet, this means that the following settings are ignored:
+    * `com.xceptance.xlt.javaScriptEnabled`
+    * `com.xceptance.xlt.cssEnabled`
+    * `com.xceptance.xlt.loadStaticContent`
 * Default: `com.xceptance.xlt.nocoding.mode = light`
 
 #### Redirections
