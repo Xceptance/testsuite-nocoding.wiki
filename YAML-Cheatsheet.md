@@ -113,4 +113,5 @@
 - Url : Delete
 - Method : Delete
 - Xhr : Delete
+- Parameters : Delete
 ```
