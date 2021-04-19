@@ -80,6 +80,9 @@
     - variable_1 : value_1
     - variable_2 : value_2
 
+# Empty entire pool of stored data
+- Store : Delete
+
 # Define new default values:
 - Name : name 
 - Httpcode : 400
